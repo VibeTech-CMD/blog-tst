@@ -13,13 +13,11 @@ import {
   addCategory,
   sanitizeRichHtml,
   blocksToRichHtml,
+  isPostPublishedNow,
   loadAllPosts,
+  loadPublicPosts,
   saveCustomPost,
   deletePostById,
-  loadImageBank,
-  saveImageBank,
-  loadInstagramConfig,
-  saveInstagramConfig,
   loadAnalyticsConfig,
   saveAnalyticsConfig,
   calculateReadTime,
@@ -28,18 +26,22 @@ import {
 
 const SESSION_OWNER_KEY = "cleilson_tst_owner_session_v2";
 
+const COVER_PRESETS = [
+  { image: "assets/images/hero-offshore.jpg", title: "Plataforma Offshore" },
+  { image: "assets/images/onshore-industry.jpg", title: "Planta Industrial Onshore" },
+  { image: "assets/images/nr35-height.jpg", title: "Trabalho em Altura NR-35" }
+];
+
 const state = {
-  posts: [],
-  imageBank: [],
+  allPosts: [],
+  publicPosts: [],
   categories: [],
   profile: loadProfile(),
   category: "all",
-  imageFilter: "all",
   search: "",
   manageSearch: "",
-  pendingBankImageDataUrl: "",
   quickCoverTargetPostId: null,
-  activeLightboxItem: null,
+  savedEditorRange: null,
   ownerAuthenticated: sessionStorage.getItem(SESSION_OWNER_KEY) === "1"
 };
 
@@ -57,10 +59,8 @@ const els = {
   postsGrid: document.getElementById("posts-grid"),
   feedStatus: document.getElementById("feed-status"),
   recentList: document.getElementById("recent-list"),
-  instagramStatusBar: document.getElementById("instagram-status-bar"),
-  imageBankGrid: document.getElementById("image-bank-grid"),
+  sidebarAdSlot: document.getElementById("sidebar-ad-slot"),
 
-  // Perfil dinâmico na página
   sidebarAuthorAvatar: document.getElementById("sidebar-author-avatar"),
   sidebarAuthorName: document.getElementById("sidebar-author-name"),
   sidebarAuthorRole: document.getElementById("sidebar-author-role"),
@@ -78,17 +78,18 @@ const els = {
   mobileMenuBtn: document.getElementById("mobile-menu-btn"),
   mainNav: document.getElementById("main-nav"),
 
-  // Login Oculto do Proprietário
   ownerLoginModal: document.getElementById("owner-login-modal"),
   ownerLoginForm: document.getElementById("owner-login-form"),
   ownerLoginError: document.getElementById("owner-login-error"),
 
-  // Editor Intuitivo
   editorModal: document.getElementById("editor-modal"),
   editorForm: document.getElementById("editor-form"),
   edId: document.getElementById("ed-id"),
   edTitle: document.getElementById("ed-title"),
   edCategory: document.getElementById("ed-category"),
+  edPostFormat: document.getElementById("ed-post-format"),
+  edSchedule: document.getElementById("ed-schedule"),
+  edVideoUrl: document.getElementById("ed-video-url"),
   toggleNewCatBtn: document.getElementById("toggle-new-cat-btn"),
   newCategoryRow: document.getElementById("new-category-row"),
   newCategoryInput: document.getElementById("new-category-input"),
@@ -99,6 +100,8 @@ const els = {
   edRichBody: document.getElementById("ed-rich-body"),
   richEditorWrapper: document.getElementById("rich-editor-wrapper"),
   toggleExpandEditor: document.getElementById("toggle-expand-editor"),
+  insertInlineImageBtn: document.getElementById("insert-inline-image-btn"),
+  inlineImageFile: document.getElementById("inline-image-file"),
   edImageValue: document.getElementById("ed-image-value"),
   edCoverUpload: document.getElementById("ed-cover-upload"),
   quickCoverFile: document.getElementById("quick-cover-file"),
@@ -111,42 +114,17 @@ const els = {
   managePostsSearch: document.getElementById("manage-posts-search"),
   managePostsCount: document.getElementById("manage-posts-count"),
 
-  // Banco de Imagens
-  imageBankForm: document.getElementById("image-bank-form"),
-  bankFileInput: document.getElementById("bank-file-input"),
-  bankDropzone: document.getElementById("bank-dropzone"),
-  bankFilePreview: document.getElementById("bank-file-preview"),
-  bankPreviewImg: document.getElementById("bank-preview-img"),
-  manageImagesList: document.getElementById("manage-images-list"),
-
-  // Perfil & Segurança no Editor
   profileConfigForm: document.getElementById("profile-config-form"),
   profAvatarPreview: document.getElementById("prof-avatar-preview"),
   profAvatarUpload: document.getElementById("prof-avatar-upload"),
   profAvatarValue: document.getElementById("prof-avatar-value"),
   ownerSecurityForm: document.getElementById("owner-security-form"),
-
-  // Instagram & Analytics & AdSense
-  instagramConfigForm: document.getElementById("instagram-config-form"),
-  syncInstagramBtn: document.getElementById("sync-instagram-btn"),
   analyticsConfigForm: document.getElementById("analytics-config-form"),
 
-  // Lightbox & Privacidade
-  lightboxModal: document.getElementById("image-lightbox-modal"),
-  lightboxTag: document.getElementById("lightbox-tag"),
-  lightboxTitle: document.getElementById("lightbox-title"),
-  lightboxImg: document.getElementById("lightbox-img"),
-  lightboxCaption: document.getElementById("lightbox-caption"),
-  lbShareWa: document.getElementById("lb-share-wa"),
-  lbCopyIg: document.getElementById("lb-copy-ig"),
-  lbDownload: document.getElementById("lb-download"),
   privacyModal: document.getElementById("privacy-modal"),
   toast: document.getElementById("toast")
 };
 
-// =========================================================================
-// UTILITÁRIOS
-// =========================================================================
 function escapeHtml(str = "") {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -190,43 +168,8 @@ function readAndCompressImage(file, maxW = 1200) {
   });
 }
 
-function parseEasyEditorBody(rawText) {
-  const chunks = String(rawText)
-    .split(/\n\s*\n/)
-    .map((c) => c.trim())
-    .filter(Boolean);
-
-  return chunks.map((chunk) => {
-    if (chunk.startsWith("## ")) {
-      return { type: "h2", text: chunk.replace(/^##\s+/, "").trim() };
-    }
-    if (chunk.startsWith("DESTAQUE:")) {
-      return { type: "callout", title: `Destaque de ${state.profile.name}`, text: chunk.replace(/^DESTAQUE:\s*/i, "").trim() };
-    }
-    if (chunk.split("\n").every((line) => /^[-•*]\s+/.test(line.trim()))) {
-      return {
-        type: "checklist",
-        title: "Pontos de Verificação",
-        items: chunk.split("\n").map((line) => line.replace(/^[-•*]\s+/, "").trim())
-      };
-    }
-    return { type: "p", text: chunk };
-  });
-}
-
-function serializeBlocksToEasyText(blocks = []) {
-  return blocks
-    .map((b) => {
-      if (b.type === "h2") return `## ${b.text}`;
-      if (b.type === "callout") return `DESTAQUE: ${b.text}`;
-      if (b.type === "checklist") return (b.items || []).map((i) => `- ${i}`).join("\n");
-      return b.text || "";
-    })
-    .join("\n\n");
-}
-
 // =========================================================================
-// ACESSO RESTRITO AO PROPRIETÁRIO (GATILHO OCULTO + E-MAIL AUTORIZADO)
+// ACESSO RESTRITO AO PROPRIETÁRIO
 // =========================================================================
 function updateOwnerBar() {
   const auth = loadOwnerAuth();
@@ -269,7 +212,7 @@ function setupSecretTrigger(element) {
 }
 
 // =========================================================================
-// RENDERIZAÇÃO DE PERFIL DINÂMICO, INDICADORES REAIS E PORTAL
+// RENDERIZAÇÃO DA HOME
 // =========================================================================
 function renderProfile() {
   const p = state.profile;
@@ -288,12 +231,11 @@ function renderProfile() {
 }
 
 function renderRealIndicators() {
-  const m = computeRealMetrics(state.posts, state.imageBank);
-
+  const m = computeRealMetrics(state.allPosts);
   const cards = [
     {
-      value: String(m.totalMaterials),
-      label: `Conteúdos Publicados (${m.articlesCount} ${m.articlesCount === 1 ? "artigo" : "artigos"} • ${m.visualsCount} ${m.visualsCount === 1 ? "imagem" : "imagens"})`
+      value: String(m.articlesCount),
+      label: m.articlesCount === 1 ? "Conteúdo Técnico Publicado" : "Conteúdos Técnicos Publicados"
     }
   ];
 
@@ -321,8 +263,35 @@ function renderRealIndicators() {
     .join("");
 }
 
+function renderAdSlotsVisibility() {
+  const ads = loadAdsenseConfig();
+  if (els.sidebarAdSlot) {
+    els.sidebarAdSlot.hidden = !ads.enabled;
+  }
+}
+
+function renderCategories() {
+  state.categories = loadCategories();
+
+  const tabsHtml = [
+    `<button type="button" class="cat-tab ${state.category === "all" ? "active" : ""}" data-category="all">Todas as Áreas</button>`,
+    ...state.categories.map(
+      (c) => `<button type="button" class="cat-tab ${state.category === c.id ? "active" : ""}" data-category="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+    )
+  ].join("");
+  if (els.homeCategoryTabs) els.homeCategoryTabs.innerHTML = tabsHtml;
+
+  const currentVal = els.edCategory.value;
+  els.edCategory.innerHTML = state.categories
+    .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`)
+    .join("");
+  if (currentVal && state.categories.some((c) => c.id === currentVal)) {
+    els.edCategory.value = currentVal;
+  }
+}
+
 function renderHero() {
-  const featured = state.posts.find((p) => p.featured) || state.posts[0];
+  const featured = state.publicPosts.find((p) => p.featured) || state.publicPosts[0];
   if (!featured) {
     els.heroFeatured.innerHTML = `<div style="padding:36px">Nenhuma publicação disponível ainda.</div>`;
     return;
@@ -351,6 +320,7 @@ function renderHero() {
       <p>${escapeHtml(featured.subtitle)}</p>
       <div class="hero-actions">
         <a href="${href}" target="_blank" rel="noopener" class="btn btn-primary">Abrir Leitura Completa ↗</a>
+        <a href="ferramentas.html" class="btn btn-dark">Calculadoras SST ↗</a>
       </div>
     </div>
   `;
@@ -358,7 +328,7 @@ function renderHero() {
 
 function renderFeed() {
   const q = state.search.trim().toLowerCase();
-  const filtered = state.posts.filter((post) => {
+  const filtered = state.publicPosts.filter((post) => {
     const matchCat = state.category === "all" || post.category === state.category;
     const matchSearch =
       !q ||
@@ -378,8 +348,8 @@ function renderFeed() {
   if (filtered.length === 0) {
     els.postsGrid.innerHTML = `
       <div class="sidebar-card" style="grid-column: 1 / -1; text-align:center; padding: 36px;">
-        <h3>Nenhuma publicação encontrada</h3>
-        <p style="color:var(--text-muted)">Limpe o filtro ou busque por termos como "NR-37", "Offshore", "NR-35" ou "NR-33".</p>
+        <h3>Nenhuma publicação encontrada nesta área</h3>
+        <p style="color:var(--text-muted)">Clique em "Todas as Áreas" ou limpe a busca para ver todos os conteúdos.</p>
       </div>`;
     return;
   }
@@ -388,11 +358,15 @@ function renderFeed() {
     .map((post) => {
       const href = articleUrl(post.slug);
       const readTime = calculateReadTime(post);
+      const formatLabel = post.videoUrl
+        ? "🎬 Vídeo + Texto"
+        : post.postFormat || "📄 Artigo Técnico";
+
       return `
       <article class="post-card">
         <a href="${href}" target="_blank" rel="noopener" class="post-card-media">
           <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" loading="lazy" />
-          <span class="card-type-pill">📄 Artigo Técnico</span>
+          <span class="card-type-pill">${escapeHtml(formatLabel)}</span>
         </a>
         <div class="post-card-body">
           <div class="post-card-meta">
@@ -402,7 +376,7 @@ function renderFeed() {
           <h3 class="post-card-title"><a href="${href}" target="_blank" rel="noopener">${escapeHtml(post.title)}</a></h3>
           <p class="post-card-excerpt">${escapeHtml(post.subtitle)}</p>
           <div class="post-card-footer">
-            <a href="${href}" target="_blank" rel="noopener" class="card-action-link">Ler em nova aba (Resumo + Texto) ↗</a>
+            <a href="${href}" target="_blank" rel="noopener" class="card-action-link">Abrir em nova aba ↗</a>
           </div>
         </div>
       </article>`;
@@ -411,7 +385,7 @@ function renderFeed() {
 }
 
 function renderRecentList() {
-  const recent = state.posts.slice(0, 5);
+  const recent = state.publicPosts.slice(0, 5);
   els.recentList.innerHTML = recent
     .map(
       (p, i) => `
@@ -424,122 +398,6 @@ function renderRecentList() {
       </li>`
     )
     .join("");
-}
-
-function renderInstagramBar() {
-  const cfg = loadInstagramConfig();
-  if (!cfg.handle && !cfg.feedUrl) {
-    els.instagramStatusBar.hidden = true;
-    return;
-  }
-  els.instagramStatusBar.hidden = false;
-  els.instagramStatusBar.innerHTML = `
-    <div class="ig-status-info">
-      <span class="ig-dot connected"></span>
-      <span>
-        <strong>Instagram oficial:</strong> ${escapeHtml(cfg.handle || "Conectado")}
-        ${cfg.hashtag ? ` • Tag: <strong>${escapeHtml(cfg.hashtag)}</strong>` : ""}
-      </span>
-    </div>
-    ${cfg.feedUrl ? `<button type="button" id="quick-sync-ig" class="btn btn-outline-dark btn-sm">↻ Atualizar Galeria</button>` : ""}
-  `;
-  const qSync = document.getElementById("quick-sync-ig");
-  if (qSync) qSync.addEventListener("click", syncInstagramFeed);
-}
-
-function renderImageBank() {
-  const visible = state.imageBank.filter((img) => state.imageFilter === "all" || img.source === state.imageFilter);
-
-  if (visible.length === 0) {
-    els.imageBankGrid.innerHTML = `
-      <div class="sidebar-card" style="grid-column: 1 / -1; text-align:center; padding: 32px;">
-        <p style="margin:0; color:var(--text-secondary)">Nenhuma imagem disponível nesta categoria.</p>
-      </div>`;
-    return;
-  }
-
-  els.imageBankGrid.innerHTML = visible
-    .map(
-      (item) => `
-      <article class="bank-card" data-open-lightbox="${escapeHtml(item.id)}">
-        <div class="bank-card-media">
-          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-          <span class="card-type-pill">${item.source === "instagram" ? "📸 Instagram" : "🖼️ Banco de Imagens"}</span>
-        </div>
-        <div class="bank-card-body">
-          <span class="bank-hashtag">${escapeHtml(item.hashtag || "#SegurancaDoTrabalho")}</span>
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.caption)}</p>
-          <div class="bank-card-footer">
-            <span class="card-action-link">Ampliar &amp; Compartilhar →</span>
-          </div>
-        </div>
-      </article>`
-    )
-    .join("");
-}
-
-async function syncInstagramFeed() {
-  const cfg = loadInstagramConfig();
-  if (!cfg.feedUrl) {
-    showToast("Informe o link do Feed JSON do Instagram (ex: Behold.so) na aba Instagram.");
-    return;
-  }
-
-  try {
-    showToast("Buscando imagens do Instagram...");
-    const res = await fetch(cfg.feedUrl);
-    if (!res.ok) throw new Error("Não foi possível acessar o feed do Instagram.");
-    const data = await res.json();
-    const list = Array.isArray(data) ? data : data.posts || data.data || [];
-    const tagFilter = (cfg.hashtag || "").trim().toLowerCase();
-
-    const imported = [];
-    for (const item of list) {
-      const caption = item.caption || item.prunedCaption || "";
-      const imgUrl = item.mediaUrl || item.media_url || item.thumbnailUrl || "";
-      if (!imgUrl) continue;
-      if (tagFilter && !caption.toLowerCase().includes(tagFilter)) continue;
-
-      imported.push({
-        id: `ig-${item.id || Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        title: caption.split("\n")[0].slice(0, 70) || `Publicação ${cfg.handle || "Instagram"}`,
-        caption: caption.slice(0, 220),
-        hashtag: cfg.hashtag || "#Instagram",
-        category: "offshore",
-        source: "instagram",
-        image: imgUrl,
-        date: new Date(item.timestamp || Date.now()).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })
-      });
-    }
-
-    if (imported.length === 0) {
-      showToast(`Nenhuma imagem encontrada com a hashtag ${cfg.hashtag || "informada"}.`);
-      return;
-    }
-
-    const existingPortal = state.imageBank.filter((i) => i.source !== "instagram");
-    state.imageBank = [...imported, ...existingPortal];
-    saveImageBank(state.imageBank);
-    refreshAllViews();
-    showToast(`✓ ${imported.length} imagem(ns) importada(s) do Instagram!`);
-  } catch (err) {
-    showToast(err.message || "Erro ao sincronizar Instagram.");
-  }
-}
-
-function openLightbox(id) {
-  const item = state.imageBank.find((i) => i.id === id);
-  if (!item) return;
-  state.activeLightboxItem = item;
-  els.lightboxTag.textContent = `${item.source === "instagram" ? "Instagram" : "Banco de Imagens"} • ${item.hashtag || ""}`;
-  els.lightboxTitle.textContent = item.title;
-  els.lightboxImg.src = item.image;
-  els.lightboxImg.alt = item.title;
-  els.lightboxCaption.textContent = item.caption;
-  els.lbDownload.href = item.image;
-  els.lbDownload.download = `${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`;
-  els.lightboxModal.hidden = false;
 }
 
 // =========================================================================
@@ -576,42 +434,17 @@ function setSelectedCover(imgSrc, label = "Capa selecionada") {
 }
 
 function renderCoverThumbnails() {
-  const uniqueImgs = state.imageBank.slice(0, 6);
-  els.coverThumbnails.innerHTML = uniqueImgs
-    .map(
-      (item) => `
+  els.coverThumbnails.innerHTML = COVER_PRESETS.map(
+    (item) => `
       <button type="button" class="cover-thumb ${els.edImageValue.value === item.image ? "selected" : ""}" data-cover-src="${escapeHtml(item.image)}" title="${escapeHtml(item.title)}">
         <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" />
       </button>`
-    )
-    .join("");
-}
-
-function renderCategories() {
-  state.categories = loadCategories();
-
-  // Abas na Home
-  const tabsHtml = [
-    `<button type="button" class="cat-tab ${state.category === "all" ? "active" : ""}" data-category="all">Todas as Áreas</button>`,
-    ...state.categories.map(
-      (c) => `<button type="button" class="cat-tab ${state.category === c.id ? "active" : ""}" data-category="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
-    )
-  ].join("");
-  if (els.homeCategoryTabs) els.homeCategoryTabs.innerHTML = tabsHtml;
-
-  // Menu suspenso no Editor
-  const currentVal = els.edCategory.value;
-  els.edCategory.innerHTML = state.categories
-    .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`)
-    .join("");
-  if (currentVal && state.categories.some((c) => c.id === currentVal)) {
-    els.edCategory.value = currentVal;
-  }
+  ).join("");
 }
 
 function renderManageLists() {
   const q = state.manageSearch.trim().toLowerCase();
-  const filteredPosts = state.posts.filter((p) => {
+  const filteredPosts = state.allPosts.filter((p) => {
     if (!q) return true;
     return (
       (p.title || "").toLowerCase().includes(q) ||
@@ -622,48 +455,37 @@ function renderManageLists() {
 
   if (els.managePostsCount) {
     els.managePostsCount.textContent = q
-      ? `${filteredPosts.length} de ${state.posts.length}`
-      : String(state.posts.length);
+      ? `${filteredPosts.length} de ${state.allPosts.length}`
+      : String(state.allPosts.length);
   }
 
   if (filteredPosts.length === 0) {
     els.managePostsList.innerHTML = `<div style="padding:18px; text-align:center; color:var(--text-muted); font-size:0.88rem">Nenhuma publicação encontrada para "${escapeHtml(state.manageSearch)}".</div>`;
-  } else {
-    els.managePostsList.innerHTML = filteredPosts
-      .map(
-        (p) => `
-        <div class="manage-row">
-          <div class="manage-img-info">
-            <img src="${escapeHtml(p.image)}" alt="" />
-            <div>
-              <strong>${escapeHtml(p.title)}</strong>
-              <small>${escapeHtml(p.categoryLabel)} • ${escapeHtml(p.date)}</small>
-            </div>
-          </div>
-          <div class="manage-row-actions">
-            <button type="button" class="card-listen-btn" data-quick-cover="${escapeHtml(p.id)}" title="Substituir apenas a imagem de capa">🖼️ Trocar Capa</button>
-            <button type="button" class="card-listen-btn" data-edit-post="${escapeHtml(p.id)}">Editar</button>
-            <button type="button" class="card-listen-btn btn-danger-soft" data-delete-post="${escapeHtml(p.id)}">Excluir</button>
-          </div>
-        </div>`
-      )
-      .join("");
+    return;
   }
 
-  els.manageImagesList.innerHTML = state.imageBank
-    .map(
-      (img) => `
+  els.managePostsList.innerHTML = filteredPosts
+    .map((p) => {
+      const scheduled = !isPostPublishedNow(p);
+      const schedTag = scheduled
+        ? `<span class="badge-scheduled">⏰ Agendado: ${new Date(p.scheduledFor).toLocaleString("pt-BR")}</span>`
+        : "";
+      return `
       <div class="manage-row">
         <div class="manage-img-info">
-          <img src="${escapeHtml(img.image)}" alt="" />
+          <img src="${escapeHtml(p.image)}" alt="" />
           <div>
-            <strong>${escapeHtml(img.title)}</strong>
-            <small>${escapeHtml(img.hashtag || "")} • ${img.source === "instagram" ? "Instagram" : "Portal"}</small>
+            <strong>${escapeHtml(p.title)}</strong>
+            <small>${escapeHtml(p.categoryLabel)} • ${escapeHtml(p.date)} ${schedTag}</small>
           </div>
         </div>
-        <button type="button" class="card-listen-btn btn-danger-soft" data-delete-img="${escapeHtml(img.id)}">Remover</button>
-      </div>`
-    )
+        <div class="manage-row-actions">
+          <button type="button" class="card-listen-btn" data-quick-cover="${escapeHtml(p.id)}">🖼️ Trocar Capa</button>
+          <button type="button" class="card-listen-btn" data-edit-post="${escapeHtml(p.id)}">Editar</button>
+          <button type="button" class="card-listen-btn btn-danger-soft" data-delete-post="${escapeHtml(p.id)}">Excluir</button>
+        </div>
+      </div>`;
+    })
     .join("");
 }
 
@@ -672,12 +494,12 @@ function resetEditorForm() {
   els.edId.value = "";
   els.edRichBody.innerHTML = "";
   els.edCancelEdit.hidden = true;
-  els.edSubmitBtn.textContent = "✓ Publicar no Site Agora";
+  els.edSubmitBtn.textContent = "✓ Publicar / Salvar Agora";
   setSelectedCover("assets/images/hero-offshore.jpg", "Capa padrão selecionada");
 }
 
 function loadPostIntoEditor(id) {
-  const post = state.posts.find((p) => p.id === id);
+  const post = state.allPosts.find((p) => p.id === id);
   if (!post) return;
   els.edId.value = post.id;
   els.edTitle.value = post.title;
@@ -685,7 +507,10 @@ function loadPostIntoEditor(id) {
     addCategory(post.categoryLabel);
     renderCategories();
   }
-  els.edCategory.value = post.category || state.categories[0]?.id || "offshore";
+  els.edCategory.value = post.category || state.categories[0]?.id || "prevencao";
+  els.edPostFormat.value = post.postFormat || "Artigo Técnico";
+  els.edSchedule.value = post.scheduledFor || "";
+  els.edVideoUrl.value = post.videoUrl || "";
   els.edSubtitle.value = post.subtitle || "";
   els.edSummary.value = (post.summary || []).join("\n");
   els.edTip.value = post.practicalTip || "";
@@ -711,31 +536,26 @@ function syncProfileAndIntegrationForms() {
   document.getElementById("sec-email").value = auth.email;
   document.getElementById("sec-pass").value = "";
 
-  const ig = loadInstagramConfig();
-  document.getElementById("ig-handle").value = ig.handle || "";
-  document.getElementById("ig-hashtag").value = ig.hashtag || "#cleilsontst";
-  document.getElementById("ig-feed-url").value = ig.feedUrl || "";
-
   const ga = loadAnalyticsConfig();
   document.getElementById("ga-id").value = ga.gaMeasurementId || "";
   document.getElementById("real-readers").value = ga.monthlyReaders || 0;
 
   const ads = loadAdsenseConfig();
   document.getElementById("ads-pub-id").value = ads.publisherId || "";
+  document.getElementById("ads-enabled").checked = Boolean(ads.enabled);
 }
 
 function refreshAllViews() {
-  state.posts = loadAllPosts();
-  state.imageBank = loadImageBank();
+  state.allPosts = loadAllPosts();
+  state.publicPosts = loadPublicPosts();
   state.profile = loadProfile();
   updateOwnerBar();
   renderCategories();
   renderProfile();
+  renderAdSlotsVisibility();
   renderHero();
   renderFeed();
   renderRecentList();
-  renderInstagramBar();
-  renderImageBank();
   renderRealIndicators();
   renderManageLists();
   renderCoverThumbnails();
@@ -755,7 +575,6 @@ function initTheme() {
 }
 
 function bindEvents() {
-  // Gatilhos ocultos do proprietário (5 cliques no logo do topo ou rodapé + Ctrl+Shift+E)
   setupSecretTrigger(els.brandLogo);
   setupSecretTrigger(els.footerSecretBrand);
 
@@ -766,7 +585,6 @@ function bindEvents() {
     }
   });
 
-  // Login por e-mail exclusivo do proprietário
   els.ownerLoginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData(els.ownerLoginForm);
@@ -798,7 +616,17 @@ function bindEvents() {
     tab.addEventListener("click", () => switchStudioTab(tab.dataset.studioTab));
   });
 
-  // Delegação de cliques
+  // Trilha Estudantes & Iniciantes (direciona ao feed sem prender o usuário)
+  document.querySelectorAll("[data-track]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.category = "all";
+      renderCategories();
+      renderFeed();
+      document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
+      showToast("Exibindo conteúdos recomendados — você pode explorar qualquer área livremente!");
+    });
+  });
+
   document.addEventListener("click", (e) => {
     const closeBtn = e.target.closest("[data-close-modal]");
     if (closeBtn) {
@@ -808,17 +636,10 @@ function bindEvents() {
 
     const coverBtn = e.target.closest("[data-cover-src]");
     if (coverBtn) {
-      setSelectedCover(coverBtn.dataset.coverSrc, "Imagem escolhida do banco");
+      setSelectedCover(coverBtn.dataset.coverSrc, "Imagem selecionada");
       return;
     }
 
-    const lbCard = e.target.closest("[data-open-lightbox]");
-    if (lbCard) {
-      openLightbox(lbCard.dataset.openLightbox);
-      return;
-    }
-
-    // Troca rápida de capa de publicação anterior
     const quickCoverBtn = e.target.closest("[data-quick-cover]");
     if (quickCoverBtn) {
       state.quickCoverTargetPostId = quickCoverBtn.dataset.quickCover;
@@ -843,16 +664,6 @@ function bindEvents() {
       return;
     }
 
-    const delImgBtn = e.target.closest("[data-delete-img]");
-    if (delImgBtn) {
-      state.imageBank = state.imageBank.filter((i) => i.id !== delImgBtn.dataset.deleteImg);
-      saveImageBank(state.imageBank);
-      refreshAllViews();
-      showToast("Imagem removida do banco.");
-      return;
-    }
-
-    // Categorias dinâmicas da Home (delegado para suportar áreas recém-adicionadas)
     const catTab = e.target.closest(".cat-tab");
     if (catTab && catTab.dataset.category) {
       state.category = catTab.dataset.category;
@@ -862,7 +673,7 @@ function bindEvents() {
     }
   });
 
-  // Atualiza destaque visual dos botões B / I / U conforme o texto selecionado (como no Word)
+  // Toolbar estilo Word
   const syncWordToolbarState = () => {
     if (document.activeElement !== els.edRichBody) return;
     document.querySelectorAll(".word-btn[data-cmd]").forEach((btn) => {
@@ -878,8 +689,8 @@ function bindEvents() {
   els.edRichBody.addEventListener("keyup", syncWordToolbarState);
   els.edRichBody.addEventListener("mouseup", syncWordToolbarState);
 
-  // Botões da barra estilo Word (usa mousedown + preventDefault para manter o texto selecionado!)
   document.querySelectorAll(".word-btn").forEach((btn) => {
+    if (btn.id === "insert-inline-image-btn") return;
     btn.addEventListener("mousedown", (e) => {
       e.preventDefault();
       els.edRichBody.focus();
@@ -905,7 +716,39 @@ function bindEvents() {
     });
   });
 
-  // Colagem inteligente no editor: aceita Word, Google Docs, WhatsApp, PDF e adapta sem quebrar layout
+  // Inserir Imagem ou Gráfico EXATAMENTE no meio do texto (onde o cursor estiver)
+  els.insertInlineImageBtn.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount > 0 && els.edRichBody.contains(sel.anchorNode)) {
+      state.savedEditorRange = sel.getRangeAt(0).cloneRange();
+    } else {
+      state.savedEditorRange = null;
+    }
+    els.inlineImageFile.value = "";
+    els.inlineImageFile.click();
+  });
+
+  els.inlineImageFile.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await readAndCompressImage(file, 1100);
+      els.edRichBody.focus();
+      if (state.savedEditorRange) {
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(state.savedEditorRange);
+      }
+      const figureHtml = `<figure class="inline-article-figure"><img src="${dataUrl}" alt="${escapeHtml(file.name)}" class="inline-article-img" /><figcaption>Legenda da imagem ou gráfico (clique aqui para editar)</figcaption></figure><p><br></p>`;
+      document.execCommand("insertHTML", false, figureHtml);
+      showToast("✓ Imagem / gráfico inserido no meio do texto!");
+    } catch {
+      showToast("Não foi possível inserir a imagem.");
+    }
+  });
+
+  // Colagem inteligente
   els.edRichBody.addEventListener("paste", (e) => {
     e.preventDefault();
     const htmlData = e.clipboardData?.getData("text/html");
@@ -922,19 +765,14 @@ function bindEvents() {
         .map((p) => `<p>${escapeHtml(p).replace(/\r?\n/g, "<br>")}</p>`)
         .join("");
     }
-
-    if (cleanHtml) {
-      document.execCommand("insertHTML", false, cleanHtml);
-    }
+    if (cleanHtml) document.execCommand("insertHTML", false, cleanHtml);
   });
 
-  // Expandir / reduzir área de escrita
   els.toggleExpandEditor.addEventListener("click", () => {
     const expanded = els.richEditorWrapper.classList.toggle("expanded");
     els.toggleExpandEditor.textContent = expanded ? "⤡ Reduzir Tela" : "⤢ Ampliar Tela";
   });
 
-  // Adicionar nova Área Principal dinamicamente
   els.toggleNewCatBtn.addEventListener("click", () => {
     els.newCategoryRow.hidden = !els.newCategoryRow.hidden;
     if (!els.newCategoryRow.hidden) els.newCategoryInput.focus();
@@ -950,7 +788,7 @@ function bindEvents() {
     els.edCategory.value = created.id;
     els.newCategoryInput.value = "";
     els.newCategoryRow.hidden = true;
-    showToast(`✓ Área "${created.label}" adicionada e disponível para futuras publicações!`);
+    showToast(`✓ Área "${created.label}" adicionada!`);
   };
 
   els.saveNewCatBtn.addEventListener("click", handleSaveNewCategory);
@@ -961,17 +799,15 @@ function bindEvents() {
     }
   });
 
-  // Pesquisa em Publicações Anteriores (título, data ou área)
   els.managePostsSearch.addEventListener("input", (e) => {
     state.manageSearch = e.target.value;
     renderManageLists();
   });
 
-  // Substituição imediata da imagem de capa de uma publicação existente
   els.quickCoverFile.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file || !state.quickCoverTargetPostId) return;
-    const post = state.posts.find((p) => p.id === state.quickCoverTargetPostId);
+    const post = state.allPosts.find((p) => p.id === state.quickCoverTargetPostId);
     if (!post) return;
     try {
       const dataUrl = await readAndCompressImage(file);
@@ -984,7 +820,6 @@ function bindEvents() {
     state.quickCoverTargetPostId = null;
   });
 
-  // Upload de capa no formulário do artigo
   els.edCoverUpload.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -997,13 +832,13 @@ function bindEvents() {
     }
   });
 
-  // Salvar / Publicar Artigo
+  // Publicar ou Agendar Artigo
   els.editorForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const title = els.edTitle.value.trim();
     const richHtml = sanitizeRichHtml(els.edRichBody.innerHTML);
     if (!richHtml.replace(/<[^>]+>/g, "").trim()) {
-      showToast("Escreva ou cole o texto completo do artigo antes de publicar.");
+      showToast("Escreva ou cole o texto completo antes de publicar.");
       els.edRichBody.focus();
       return;
     }
@@ -1013,7 +848,7 @@ function bindEvents() {
     const catLabel = catObj ? catObj.label : "Segurança do Trabalho";
 
     const existingId = els.edId.value;
-    const existing = existingId ? state.posts.find((p) => p.id === existingId) : null;
+    const existing = existingId ? state.allPosts.find((p) => p.id === existingId) : null;
 
     const slug = existing
       ? existing.slug
@@ -1026,18 +861,26 @@ function bindEvents() {
         "-" +
         Date.now().toString().slice(-4);
 
+    const scheduledFor = els.edSchedule.value || "";
+    const displayDate = scheduledFor
+      ? new Date(scheduledFor).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })
+      : existing
+      ? existing.date
+      : new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
+
     const postObj = {
       id: existing ? existing.id : `post-${Date.now()}`,
       slug,
       type: "article",
+      postFormat: els.edPostFormat.value || "Artigo Técnico",
       category,
       categoryLabel: catLabel,
       badge: existing ? existing.badge : "Nova Publicação",
       title,
       subtitle: els.edSubtitle.value.trim(),
-      date: existing
-        ? existing.date
-        : new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }),
+      date: displayDate,
+      scheduledFor,
+      videoUrl: els.edVideoUrl.value.trim(),
       featured: existing ? Boolean(existing.featured) : false,
       image: els.edImageValue.value || "assets/images/hero-offshore.jpg",
       imageCaption: `Publicação técnica de ${state.profile.name} TST — ${catLabel}`,
@@ -1056,12 +899,18 @@ function bindEvents() {
     els.toggleExpandEditor.textContent = "⤢ Ampliar Tela";
     refreshAllViews();
     els.editorModal.hidden = true;
-    showToast("✓ Publicado! Os indicadores reais e especialidades foram atualizados.");
+
+    const isFuture = !isPostPublishedNow(postObj);
+    showToast(
+      isFuture
+        ? "⏰ Publicação agendada! Ficará visível ao público automaticamente na data escolhida."
+        : "✓ Publicado! Os indicadores reais e especialidades foram atualizados."
+    );
   });
 
   els.edCancelEdit.addEventListener("click", resetEditorForm);
 
-  // Upload Foto de Perfil do Cleilson
+  // Perfil & Segurança
   els.profAvatarUpload.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -1069,13 +918,12 @@ function bindEvents() {
       const dataUrl = await readAndCompressImage(file, 600);
       els.profAvatarPreview.src = dataUrl;
       els.profAvatarValue.value = dataUrl;
-      showToast("Foto de perfil pronta! Clique em Salvar Perfil do Cleilson.");
+      showToast("Foto de perfil pronta! Clique em Salvar Perfil.");
     } catch {
       showToast("Não foi possível carregar a foto.");
     }
   });
 
-  // Salvar Perfil do Cleilson ("Sobre o Cleilson")
   els.profileConfigForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const fd = new FormData(els.profileConfigForm);
@@ -1089,10 +937,9 @@ function bindEvents() {
       shortBio: String(fd.get("shortBio") || "").trim()
     });
     refreshAllViews();
-    showToast("✓ Dados, foto e histórico do Cleilson atualizados em todo o site!");
+    showToast("✓ Perfil atualizado em todo o site!");
   });
 
-  // Salvar E-mail Exclusivo e Senha do Proprietário
   els.ownerSecurityForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData(els.ownerSecurityForm);
@@ -1106,124 +953,21 @@ function bindEvents() {
     showToast("✓ E-mail autorizado e chave de acesso atualizados!");
   });
 
-  // Banco de Imagens
-  const handleBankFile = async (file) => {
-    if (!file || !file.type.startsWith("image/")) return;
-    state.pendingBankImageDataUrl = await readAndCompressImage(file);
-    els.bankPreviewImg.src = state.pendingBankImageDataUrl;
-    els.bankFilePreview.hidden = false;
-  };
-
-  els.bankFileInput.addEventListener("change", (e) => handleBankFile(e.target.files?.[0]));
-  els.bankDropzone.addEventListener("dragover", (e) => {
-    e.preventDefault();
-    els.bankDropzone.classList.add("drag-over");
-  });
-  els.bankDropzone.addEventListener("dragleave", () => els.bankDropzone.classList.remove("drag-over"));
-  els.bankDropzone.addEventListener("drop", (e) => {
-    e.preventDefault();
-    els.bankDropzone.classList.remove("drag-over");
-    handleBankFile(e.dataTransfer.files?.[0]);
-  });
-
-  els.imageBankForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!state.pendingBankImageDataUrl) {
-      showToast("Selecione ou arraste uma imagem primeiro.");
-      return;
-    }
-    const fd = new FormData(els.imageBankForm);
-    const newImg = {
-      id: `img-${Date.now()}`,
-      title: String(fd.get("title") || "").trim(),
-      caption: String(fd.get("caption") || "").trim(),
-      hashtag: String(fd.get("hashtag") || "#SegurancaDoTrabalho").trim(),
-      category: "offshore",
-      source: "portal",
-      image: state.pendingBankImageDataUrl,
-      date: new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })
-    };
-    state.imageBank.unshift(newImg);
-    saveImageBank(state.imageBank);
-    state.pendingBankImageDataUrl = "";
-    els.bankFilePreview.hidden = true;
-    els.imageBankForm.reset();
-    refreshAllViews();
-    showToast("✓ Imagem adicionada ao Banco de Imagens!");
-  });
-
-  // Instagram & Google Analytics & AdSense
-  els.instagramConfigForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const fd = new FormData(els.instagramConfigForm);
-    saveInstagramConfig({
-      handle: String(fd.get("handle") || "").trim(),
-      hashtag: String(fd.get("hashtag") || "").trim(),
-      feedUrl: String(fd.get("feedUrl") || "").trim()
-    });
-    renderInstagramBar();
-    showToast("✓ Configurações do Instagram salvas!");
-  });
-
-  els.syncInstagramBtn.addEventListener("click", syncInstagramFeed);
-
   els.analyticsConfigForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const fd = new FormData(els.analyticsConfigForm);
     const readers = Math.max(0, Number(fd.get("monthlyReaders") || 0));
+    const adsEnabled = document.getElementById("ads-enabled").checked;
     saveAnalyticsConfig({
       gaMeasurementId: String(fd.get("gaMeasurementId") || "").trim(),
       monthlyReaders: readers
     });
     saveAdsenseConfig({
       publisherId: String(fd.get("publisherId") || "").trim(),
-      enabled: true
+      enabled: adsEnabled
     });
-    renderRealIndicators();
-    showToast(
-      readers >= SITE_CONFIG.minReadersToDisplay
-        ? "✓ Configurações Google e Leitores Mensais salvos!"
-        : "✓ Salvo! Leitores Mensais só aparecem ao atingir 500+ leitores reais."
-    );
-  });
-
-  // Lightbox
-  els.lbShareWa.addEventListener("click", () => {
-    const item = state.activeLightboxItem;
-    if (!item) return;
-    const text = `🦺 *${item.title}*\n${item.caption}\n${item.hashtag || ""}\n\nPortal ${state.profile.name} TST: ${window.location.href}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-  });
-
-  els.lbCopyIg.addEventListener("click", async () => {
-    const item = state.activeLightboxItem;
-    if (!item) return;
-    const text = `${item.title}\n\n${item.caption}\n\n${item.hashtag || "#SegurancaDoTrabalho #TST"}`;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast("Legenda + hashtags copiadas!");
-    } catch {
-      showToast("Não foi possível copiar automaticamente.");
-    }
-  });
-
-  // Filtros e Busca
-  document.querySelectorAll("[data-nav-cat]").forEach((link) => {
-    link.addEventListener("click", () => {
-      state.category = link.dataset.navCat;
-      document.querySelectorAll(".cat-tab").forEach((t) => t.classList.toggle("active", t.dataset.category === state.category));
-      document.querySelectorAll(".nav-link").forEach((n) => n.classList.toggle("active", n === link));
-      renderFeed();
-      els.mainNav.classList.remove("open");
-    });
-  });
-
-  document.querySelectorAll(".img-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.imageFilter = btn.dataset.imgFilter;
-      document.querySelectorAll(".img-tab").forEach((b) => b.classList.toggle("active", b === btn));
-      renderImageBank();
-    });
+    refreshAllViews();
+    showToast("✓ Configurações salvas!");
   });
 
   els.searchInput.addEventListener("input", (e) => {
@@ -1236,7 +980,13 @@ function bindEvents() {
   document.getElementById("sidebar-newsletter-form").addEventListener("submit", (e) => {
     e.preventDefault();
     e.target.reset();
-    showToast("✓ E-mail cadastrado! Você será avisado sobre novas publicações.");
+    showToast("✓ E-mail cadastrado! Você receberá as atualizações e materiais SST.");
+  });
+
+  document.getElementById("contact-suggestion-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    e.target.reset();
+    showToast("✓ Mensagem enviada! Obrigado pela participação — Cleilson retornará em breve.");
   });
 
   window.addEventListener("scroll", () => {
@@ -1251,7 +1001,6 @@ function init() {
   refreshAllViews();
   bindEvents();
 
-  // Permite abrir o login do proprietário via link secreto ?acesso=editor
   const params = new URLSearchParams(window.location.search);
   if (params.get("acesso") === "editor") {
     requestOwnerAccess("write");

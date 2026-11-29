@@ -18,9 +18,12 @@ export const STORAGE_KEYS = {
 };
 
 export const DEFAULT_CATEGORIES = [
+  { id: "prevencao", label: "Prevenção e Práticas" },
+  { id: "riscos", label: "Riscos e Incidentes" },
+  { id: "equipamentos", label: "Equipamentos (EPI/EPC)" },
   { id: "offshore", label: "Offshore (NR-37)" },
   { id: "onshore", label: "Onshore & Indústria" },
-  { id: "nrs", label: "NRs & Legislação" }
+  { id: "noticias", label: "Notícias & NRs" }
 ];
 
 export const SITE_CONFIG = {
@@ -358,7 +361,8 @@ export function loadAdsenseConfig() {
     const raw = localStorage.getItem(STORAGE_KEYS.adsenseCfg);
     if (raw) return JSON.parse(raw);
   } catch {}
-  return { publisherId: "", enabled: true };
+  // Desativado por padrão para evitar publicidade excessiva (o proprietário pode ativar em Configurações)
+  return { publisherId: "", enabled: false };
 }
 
 export function saveAdsenseConfig(cfg) {
@@ -412,7 +416,10 @@ export function addCategory(label) {
 export function sanitizeRichHtml(dirtyHtml = "") {
   const tpl = document.createElement("template");
   tpl.innerHTML = String(dirtyHtml || "");
-  const allowedTags = new Set(["P", "BR", "STRONG", "B", "EM", "I", "U", "H2", "H3", "UL", "OL", "LI", "BLOCKQUOTE", "DIV"]);
+  const allowedTags = new Set([
+    "P", "BR", "STRONG", "B", "EM", "I", "U", "H2", "H3",
+    "UL", "OL", "LI", "BLOCKQUOTE", "DIV", "FIGURE", "FIGCAPTION", "IMG"
+  ]);
 
   function cleanNode(node) {
     if (node.nodeType === Node.TEXT_NODE) {
@@ -427,7 +434,6 @@ export function sanitizeRichHtml(dirtyHtml = "") {
       return document.createTextNode("");
     }
 
-    // Mapeia H1/H4 para H2/H3 para manter hierarquia editorial limpa
     let outTag = tag;
     if (tag === "H1") outTag = "H2";
     else if (tag === "H4" || tag === "H5" || tag === "H6") outTag = "H3";
@@ -437,7 +443,6 @@ export function sanitizeRichHtml(dirtyHtml = "") {
     if (!allowedTags.has(outTag)) {
       const frag = document.createDocumentFragment();
       Array.from(node.childNodes).forEach((child) => frag.appendChild(cleanNode(child)));
-      // Preserva negrito/itálico/sublinhado vindo de <span> do Google Docs ou Word
       const style = (node.getAttribute("style") || "").toLowerCase();
       let wrapped = frag;
       if (/font-weight\s*:\s*(bold|[6-9]00)/.test(style)) {
@@ -459,6 +464,20 @@ export function sanitizeRichHtml(dirtyHtml = "") {
     }
 
     const el = document.createElement(outTag.toLowerCase());
+    if (outTag === "IMG") {
+      const src = (node.getAttribute("src") || "").trim();
+      if (/^(https?:\/\/|data:image\/|assets\/)/i.test(src)) {
+        el.setAttribute("src", src);
+        el.setAttribute("alt", node.getAttribute("alt") || "Imagem ilustrativa do artigo");
+        el.setAttribute("loading", "lazy");
+        el.className = "inline-article-img";
+        return el;
+      }
+      return document.createTextNode("");
+    }
+    if (outTag === "FIGURE") {
+      el.className = "inline-article-figure";
+    }
     if (outTag === "BLOCKQUOTE" || (outTag === "DIV" && node.classList.contains("article-callout"))) {
       el.className = "article-callout";
     }
@@ -469,6 +488,36 @@ export function sanitizeRichHtml(dirtyHtml = "") {
   const wrapper = document.createElement("div");
   Array.from(tpl.content.childNodes).forEach((child) => wrapper.appendChild(cleanNode(child)));
   return wrapper.innerHTML.trim();
+}
+
+/**
+ * Converte link comum do YouTube ou Vimeo em URL segura de embed para aula/vídeo educativo
+ */
+export function parseVideoEmbedUrl(rawUrl = "") {
+  const url = String(rawUrl || "").trim();
+  if (!url) return "";
+
+  const ytWatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+  if (ytWatch) return `https://www.youtube.com/embed/${ytWatch[1]}`;
+
+  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
+
+  return "";
+}
+
+/**
+ * Verifica se um post agendado já está liberado para o público
+ */
+export function isPostPublishedNow(post) {
+  if (!post || !post.scheduledFor) return true;
+  const scheduledTime = new Date(post.scheduledFor).getTime();
+  if (Number.isNaN(scheduledTime)) return true;
+  return scheduledTime <= Date.now();
+}
+
+export function loadPublicPosts() {
+  return loadAllPosts().filter(isPostPublishedNow);
 }
 
 export function blocksToRichHtml(blocks = []) {
@@ -648,18 +697,16 @@ export function extractDynamicSpecialties(posts) {
   return sorted.slice(0, 3);
 }
 
-export function computeRealMetrics(posts, imageBank) {
+export function computeRealMetrics(posts) {
   const analytics = loadAnalyticsConfig();
-  const articlesCount = posts.length;
-  const visualsCount = imageBank.length;
-  const totalMaterials = articlesCount + visualsCount;
-  const specialties = extractDynamicSpecialties(posts);
+  const published = posts.filter(isPostPublishedNow);
+  const articlesCount = published.length;
+  const specialties = extractDynamicSpecialties(published);
   const monthlyReaders = Number(analytics.monthlyReaders) || 0;
 
   return {
     articlesCount,
-    visualsCount,
-    totalMaterials,
+    totalMaterials: articlesCount,
     specialties,
     monthlyReaders,
     showMonthlyReaders: monthlyReaders >= SITE_CONFIG.minReadersToDisplay

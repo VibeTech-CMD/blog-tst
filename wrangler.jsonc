@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blog-tst",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "."
+  }
+  // Quando migrar dos testes no GitHub Pages para produção na Cloudflare:
+  // 1) Crie o banco D1: wrangler d1 create blog-tst-db
+  // 2) Crie o bucket R2 (imagens próprias): wrangler r2 bucket create blog-tst-media
+  // 3) Descomente os bindings abaixo com os IDs gerados:
+  //
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "blog-tst-db",
+  //     "database_id": "<COLE-SEU-DATABASE-ID>"
+  //   }
+  // ],
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA",
+  //     "bucket_name": "blog-tst-media"
+  //   }
+  // ]
+}

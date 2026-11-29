@@ -1,4 +1,12 @@
-import { STORAGE_KEYS, loadAllPosts, loadProfile, calculateReadTime, sanitizeRichHtml } from "./data.js";
+import {
+  STORAGE_KEYS,
+  loadAllPosts,
+  loadProfile,
+  loadAdsenseConfig,
+  calculateReadTime,
+  sanitizeRichHtml,
+  parseVideoEmbedUrl
+} from "./data.js";
 
 function escapeHtml(str = "") {
   return String(str)
@@ -91,19 +99,31 @@ function renderStandaloneArticle() {
   img.alt = post.title;
   document.getElementById("art-image-caption").textContent = post.imageCaption || "";
 
-  const inArticleAdHtml = `
+  // Vídeo Educativo incorporado (YouTube / Vimeo), se o autor informou o link
+  const embedUrl = parseVideoEmbedUrl(post.videoUrl || "");
+  if (embedUrl) {
+    const videoBox = document.createElement("div");
+    videoBox.className = "article-video-embed";
+    videoBox.innerHTML = `<iframe src="${embedUrl}" title="Vídeo educativo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    document.querySelector(".article-hero-figure").insertAdjacentElement("afterend", videoBox);
+  }
+
+  const adsCfg = loadAdsenseConfig();
+  const inArticleAdHtml = adsCfg.enabled
+    ? `
     <aside class="ad-slot ad-google-clean ad-in-article" data-ad-slot="in-article" aria-label="Publicidade Google Ads">
       <div class="ad-badge">GOOGLE ADS • ESPAÇO IN-ARTICLE (TEMAS SST &amp; INDÚSTRIA)</div>
       <div class="ad-placeholder-clean">Espaço reservado para anúncio contextual do Google Ads relacionado ao tema deste artigo.</div>
     </aside>
-  `;
+  `
+    : "";
 
   if (post.contentHtml) {
     const clean = sanitizeRichHtml(post.contentHtml);
     const holder = document.createElement("div");
     holder.innerHTML = clean;
     const children = Array.from(holder.children);
-    if (children.length >= 2) {
+    if (inArticleAdHtml && children.length >= 2) {
       const adWrap = document.createElement("div");
       adWrap.innerHTML = inArticleAdHtml.trim();
       children[1].insertAdjacentElement("afterend", adWrap.firstElementChild);
@@ -124,7 +144,7 @@ function renderStandaloneArticle() {
         bodyChunks.push(`<p>${formatted}</p>`);
       }
 
-      if (idx === 1) {
+      if (inArticleAdHtml && idx === 1) {
         bodyChunks.push(inArticleAdHtml);
       }
     });

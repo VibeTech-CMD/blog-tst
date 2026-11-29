@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadoras e Ferramentas de Segurança do Trabalho (NR-35, NR-01) | Cleilson TST</title>
+  <meta name="description" content="Ferramentas práticas e gratuitas de Segurança do Trabalho: Calculadora de Zona Livre de Queda (ZLQ — NR-35) e Matriz de Risco 5x5 (PGR / NR-01). Desenvolvido por Cleilson TST." />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Calculadoras de Segurança do Trabalho (NR-35 e NR-01) | Cleilson TST" />
+  <meta property="og:description" content="Calcule Zona Livre de Queda (ZLQ), Fator de Queda (NR-35) e Matriz de Risco 5x5 (PGR / NR-01) gratuitamente no celular ou PC." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Calculadoras de Segurança do Trabalho — Cleilson TST",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Calculadora de Zona Livre de Queda (ZLQ - NR-35) e Matriz de Risco 5x5 (NR-01 / PGR) para profissionais de Segurança do Trabalho."
+    }
+  </script>
+</head>
+<body>
+  <header class="reader-header">
+    <div class="container reader-header-inner">
+      <div class="reader-left">
+        <a href="index.html" class="back-btn">← Voltar ao Portal</a>
+        <a href="index.html" class="brand brand-compact" aria-label="Cleilson TST">
+          <span class="brand-text">
+            <strong>CLEILSON <span class="brand-accent">TST</span></strong>
+          </span>
+        </a>
+      </div>
+      <div class="reader-tools">
+        <a href="index.html#consultoria" class="btn btn-primary btn-sm hide-mobile">Treinamentos &amp; Consultoria</a>
+        <button type="button" id="theme-toggle" class="icon-btn" title="Alternar tema" aria-label="Alternar tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tools-page-main">
+    <div class="container">
+      <!-- Hero da Página de Ferramentas (SEO) -->
+      <section class="tools-hero">
+        <span class="eyebrow">FERRAMENTAS PRÁTICAS DE SST • OFFSHORE &amp; ONSHORE</span>
+        <h1>Calculadoras Técnicas de Segurança do Trabalho</h1>
+        <p>Ferramentas objetivas fundamentadas nas Normas Regulamentadoras vigentes para apoiar técnicos, engenheiros, estudantes e gestores no campo.</p>
+      </section>
+
+      <!-- FERRAMENTAS GRATUITAS (2 ATIVAS) -->
+      <section class="tools-grid-2">
+        <!-- FERRAMENTA 1: CALCULADORA ZLQ (NR-35) -->
+        <article class="tool-card" id="calc-zlq">
+          <div class="tool-card-head">
+            <span class="badge-free">GRATUITA • NR-35</span>
+            <h2>Calculadora de Zona Livre de Queda (ZLQ) &amp; Fator de Queda</h2>
+            <p>Verifique rapidamente se a altura disponível abaixo do trabalhador é segura para o conjunto cinto + talabarte.</p>
+          </div>
+
+          <form id="zlq-form" class="tool-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="zlq-lanyard">Comprimento do Talabarte (m)</label>
+                <input type="number" id="zlq-lanyard" step="0.1" min="0.5" max="3" value="1.8" required />
+              </div>
+              <div class="form-group">
+                <label for="zlq-absorber">Abertura do Absorvedor (m)</label>
+                <input type="number" id="zlq-absorber" step="0.1" min="0" max="2" value="1.2" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="zlq-worker">Altura até Argola Dorsal (m)</label>
+                <input type="number" id="zlq-worker" step="0.1" min="1.0" max="2.2" value="1.5" required />
+              </div>
+              <div class="form-group">
+                <label for="zlq-margin">Margem de Segurança (m)</label>
+                <input type="number" id="zlq-margin" step="0.1" min="0.5" max="2" value="1.0" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="zlq-available">Altura Livre Disponível no Local (m)</label>
+                <input type="number" id="zlq-available" step="0.1" min="1.5" max="50" value="4.5" required />
+              </div>
+              <div class="form-group">
+                <label for="zlq-anchor">Posição do Ponto de Ancoragem</label>
+                <select id="zlq-anchor">
+                  <option value="0">Acima da cabeça (Fator &lt; 1 — Ideal)</option>
+                  <option value="1" selected>Altura dorsal / cintura (Fator 1)</option>
+                  <option value="2">Altura dos pés (Fator 2 — Crítico)</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <div id="zlq-result" class="tool-result-box"></div>
+        </article>
+
+        <!-- FERRAMENTA 2: MATRIZ DE RISCO 5x5 (PGR / NR-01) -->
+        <article class="tool-card" id="calc-matriz">
+          <div class="tool-card-head">
+            <span class="badge-free">GRATUITA • NR-01 (PGR)</span>
+            <h2>Matriz de Risco 5×5 (Probabilidade × Severidade)</h2>
+            <p>Classifique rapidamente o nível de risco ocupacional para APRs, Permissões de Trabalho (PT) e inventário de riscos do PGR.</p>
+          </div>
+
+          <form id="risk-form" class="tool-form">
+            <div class="form-group">
+              <label for="risk-prob">Probabilidade de Ocorrência (1 a 5)</label>
+              <select id="risk-prob">
+                <option value="1">1 — Rara (quase impossível acontecer)</option>
+                <option value="2">2 — Pouco provável (pode ocorrer em casos isolados)</option>
+                <option value="3" selected>3 — Possível (pode ocorrer periodicamente)</option>
+                <option value="4">4 — Provável (esperado acontecer com frequência)</option>
+                <option value="5">5 — Quase certa (ocorre rotineiramente sem controle)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="risk-sev">Severidade / Consequência (1 a 5)</label>
+              <select id="risk-sev">
+                <option value="1">1 — Insignificante (sem lesão / desconforto leve)</option>
+                <option value="2">2 — Leve (primeiros socorros sem afastamento)</option>
+                <option value="3">3 — Moderada (lesão com afastamento temporário)</option>
+                <option value="4" selected>4 — Grave (incapacidade permanente ou internação)</option>
+                <option value="5">5 — Catastrófica (fatalidade ou múltiplas vítimas)</option>
+              </select>
+            </div>
+          </form>
+
+          <div id="risk-result" class="tool-result-box"></div>
+        </article>
+      </section>
+
+      <!-- FERRAMENTAS EXCLUSIVAS (PRO / CADASTRO — MODELO FREEMIUM) -->
+      <section class="pro-tools-section">
+        <div class="section-header-bar">
+          <div>
+            <span class="eyebrow">RECURSOS AVANÇADOS (ACESSO POR CADASTRO / PLANO PRO)</span>
+            <h2>Próximas Ferramentas em Desenvolvimento</h2>
+          </div>
+          <p class="section-sub">Ferramentas técnicas validadas nas NRs disponíveis mediante cadastro ou acesso exclusivo.</p>
+        </div>
+
+        <div class="pro-tools-grid">
+          <div class="pro-tool-card">
+            <span class="badge-pro">🔒 PRO / CADASTRO • NR-33</span>
+            <h3>Verificador de Atmosfera Espaço Confinado</h3>
+            <p>Validação imediata dos limites de O₂, LEL, H₂S e CO para liberação segura de PET.</p>
+            <button type="button" class="btn btn-outline-dark btn-sm" data-request-tool="Verificador NR-33">Solicitar Acesso</button>
+          </div>
+
+          <div class="pro-tool-card">
+            <span class="badge-pro">🔒 PRO / CADASTRO • NR-37</span>
+            <h3>Checklist Interativo de PT Offshore</h3>
+            <p>Conferência guiada de LOTO, SIMOPS, detecção de gases e rotas de fuga com relatório em PDF.</p>
+            <button type="button" class="btn btn-outline-dark btn-sm" data-request-tool="Checklist PT NR-37">Solicitar Acesso</button>
+          </div>
+
+          <div class="pro-tool-card">
+            <span class="badge-pro">🔒 PRO / CADASTRO • NR-15</span>
+            <h3>Calculadora de Estresse Térmico (IBUTG)</h3>
+            <p>Enquadramento de sobrecarga térmica e limites de exposição conforme Anexo 3 da NR-15.</p>
+            <button type="button" class="btn btn-outline-dark btn-sm" data-request-tool="Calculadora IBUTG NR-15">Solicitar Acesso</button>
+          </div>
+
+          <div class="pro-tool-card">
+            <span class="badge-pro">🔒 PRO / CADASTRO • NR-04</span>
+            <h3>Dimensionamento de SESMT</h3>
+            <p>Cálculo automático da equipe mínima de técnicos e engenheiros por CNAE, grau de risco e nº de empregados.</p>
+            <button type="button" class="btn btn-outline-dark btn-sm" data-request-tool="Dimensionamento SESMT NR-04">Solicitar Acesso</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA de Retorno ao Portal Cleilson TST (Conversão de quem chegou pelo Google) -->
+      <section class="tools-cta-banner">
+        <div>
+          <span class="eyebrow">PORTAL CLEILSON TST</span>
+          <h2>Quer aprofundar nas NRs ou contratar Consultoria / Treinamento?</h2>
+          <p>Explore os artigos técnicos completos de Offshore e Onshore ou fale diretamente com Cleilson.</p>
+        </div>
+        <div class="about-cta-row">
+          <a href="index.html" class="btn btn-primary">Explorar Artigos Técnicos</a>
+          <a href="index.html#contato" class="btn btn-outline-light">Falar com Cleilson</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de Cadastro para Ferramentas Exclusivas -->
+  <div id="pro-access-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+    <div class="modal-dialog" style="max-width:460px">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">ACESSO ANTECIPADO</span>
+          <h3 id="pro-modal-title">Liberar Ferramenta Exclusiva</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-pro-modal" aria-label="Fechar">✕</button>
+      </div>
+      <form id="pro-access-form" class="editor-form">
+        <p class="studio-hint" style="margin:0">
+          Deixe seu e-mail para ser avisado assim que a ferramenta <strong id="pro-tool-name"></strong> for liberada para cadastro/assinantes.
+        </p>
+        <div class="form-group">
+          <label for="pro-user-name">Seu Nome</label>
+          <input type="text" id="pro-user-name" required placeholder="Como prefere ser chamado?" />
+        </div>
+        <div class="form-group">
+          <label for="pro-user-email">Seu E-mail</label>
+          <input type="email" id="pro-user-email" required placeholder="seu@email.com" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Entrar na Lista de Acesso</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="scripts/tools.js"></script>
+</body>
+</html>

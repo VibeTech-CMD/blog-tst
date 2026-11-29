@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cleilson TST | Segurança do Trabalho Offshore & Onshore</title>
-  <meta name="description" content="Portal técnico de Segurança do Trabalho (TST) por Cleilson. Artigos práticos sobre Offshore, Onshore, Normas Regulamentadoras, infográficos e banco de imagens." />
+  <title>Cleilson TST | Segurança do Trabalho, Consultoria e Treinamentos</title>
+  <meta name="description" content="Portal técnico de Segurança do Trabalho (TST) por Cleilson. Artigos, notícias, vídeos educativos, calculadoras de NRs, consultoria e treinamentos online Offshore e Onshore." />
   <meta name="author" content="Cleilson — Técnico em Segurança do Trabalho (TST)" />
   <meta name="robots" content="index, follow" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Cleilson TST | Segurança do Trabalho Offshore & Onshore" />
-  <meta property="og:description" content="Publicações técnicas de Segurança do Trabalho (Offshore & Onshore) com resumo em 30 segundos e leitura focada." />
+  <meta property="og:title" content="Cleilson TST | Segurança do Trabalho, Consultoria e Treinamentos" />
+  <meta property="og:description" content="Conteúdo técnico de Segurança do Trabalho, calculadoras NR-35 e NR-01, consultoria e treinamentos online." />
   <meta property="og:image" content="assets/images/hero-offshore.jpg" />
   <meta property="og:locale" content="pt_BR" />
 
@@ -18,6 +18,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/main.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Cleilson TST — Segurança do Trabalho",
+      "inLanguage": "pt-BR",
+      "description": "Portal de aprendizagem, consultoria, treinamentos e ferramentas técnicas de Segurança do Trabalho."
+    }
+  </script>
 </head>
 <body>
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -38,7 +48,7 @@
     <div class="container top-bar-inner">
       <div class="top-bar-ticker">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Segurança do Trabalho na prática • Offshore &amp; Onshore • Conteúdo técnico verídico</span>
+        <span>Segurança do Trabalho na prática • Aprendizagem, Consultoria &amp; Ferramentas SST</span>
       </div>
     </div>
   </div>
@@ -61,12 +71,12 @@
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
-        <a href="#inicio" data-nav-cat="all" class="nav-link active">Início</a>
-        <a href="#feed" data-nav-cat="offshore" class="nav-link">Offshore</a>
-        <a href="#feed" data-nav-cat="onshore" class="nav-link">Onshore</a>
-        <a href="#feed" data-nav-cat="nrs" class="nav-link">NRs</a>
-        <a href="#infograficos" class="nav-link">Banco de Imagens</a>
-        <a href="#sobre" class="nav-link">Sobre Cleilson</a>
+        <a href="#inicio" class="nav-link active">Início</a>
+        <a href="#feed" class="nav-link">Conteúdos</a>
+        <a href="ferramentas.html" class="nav-link">Calculadoras SST</a>
+        <a href="#consultoria" class="nav-link">Treinamentos &amp; Consultoria</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#contato" class="nav-link">Contato</a>
       </nav>
 
       <div class="header-tools">
@@ -75,7 +85,7 @@
             <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
             <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <input type="search" id="search-input" placeholder="Buscar NR-37, LOTO, NR-35..." aria-label="Buscar publicações" />
+          <input type="search" id="search-input" placeholder="Buscar NR-37, EPI, NR-35..." aria-label="Buscar publicações" />
         </div>
 
         <button type="button" id="theme-toggle" class="icon-btn" title="Alternar modo claro/escuro" aria-label="Alternar tema">
@@ -97,22 +107,45 @@
     </div>
   </header>
 
-  <!-- ESPAÇO PRÉ-DEFINIDO GOOGLE ADS (TOPO — LEADERBOARD 728x90 / RESPONSIVO) -->
-  <div class="ad-leaderboard-wrapper">
-    <div class="container">
-      <aside class="ad-slot ad-google-clean" data-ad-slot="top-leaderboard" aria-label="Publicidade Google Ads">
-        <div class="ad-badge">GOOGLE ADS • ESPAÇO RESERVADO (728x90 / RESPONSIVO • TEMAS SST &amp; INDÚSTRIA)</div>
-        <!-- Cole aqui o bloco <ins class="adsbygoogle"> do Google AdSense -->
-        <div class="ad-placeholder-clean">Anúncio contextual Google Ads (Segurança do Trabalho, EPIs e Treinamentos NR)</div>
-      </aside>
-    </div>
-  </div>
-
   <main id="home-view">
-    <!-- Hero Editorial em Destaque -->
+    <!-- Hero Editorial em Destaque (Limpo, sem banner de propaganda no topo) -->
     <section id="inicio" class="hero-section">
       <div class="container">
         <div id="hero-featured" class="hero-card"></div>
+      </div>
+    </section>
+
+    <!-- Trilhas por Público ("Por onde começar?" — direciona sem prender o visitante) -->
+    <section class="tracks-section" aria-label="Trilhas de navegação por perfil">
+      <div class="container">
+        <div class="tracks-grid">
+          <button type="button" class="track-card" data-track="estudante">
+            <span class="track-icon">🎓</span>
+            <div>
+              <strong>Estudantes &amp; Iniciantes</strong>
+              <p>Guias claros de NRs, prevenção e fundamentos para começar com base sólida.</p>
+            </div>
+            <span class="track-arrow">→</span>
+          </button>
+
+          <a href="ferramentas.html" class="track-card">
+            <span class="track-icon">🛠️</span>
+            <div>
+              <strong>Profissionais de Campo (TST)</strong>
+              <p>Acesse as Calculadoras de NR-35, Matriz de Risco 5×5 e práticas operacionais.</p>
+            </div>
+            <span class="track-arrow">↗</span>
+          </a>
+
+          <a href="#consultoria" class="track-card">
+            <span class="track-icon">🏢</span>
+            <div>
+              <strong>Empresas &amp; Gestores</strong>
+              <p>Conheça as soluções de consultoria técnica e treinamentos online em SST.</p>
+            </div>
+            <span class="track-arrow">→</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -122,8 +155,8 @@
         <div class="portal-main">
           <div class="section-header-bar">
             <div>
-              <span class="eyebrow">PUBLICAÇÕES TÉCNICAS</span>
-              <h2>Artigos &amp; Guias de Campo</h2>
+              <span class="eyebrow">CONTEÚDOS, NOTÍCIAS &amp; AULAS</span>
+              <h2>Artigos &amp; Guias Práticos</h2>
             </div>
             <p class="section-sub">Clique em qualquer publicação para abrir em uma página de leitura limpa.</p>
           </div>
@@ -148,26 +181,34 @@
               </div>
             </div>
             <p id="sidebar-author-bio" class="author-mini-bio"></p>
-            <a href="#sobre" class="btn btn-dark btn-full btn-sm">Ver Perfil &amp; Indicadores</a>
+            <a href="#contato" class="btn btn-dark btn-full btn-sm">Falar com Cleilson</a>
           </div>
 
+          <!-- Atalho de Destaque para a Página Separada de Calculadoras (SEO + Marketing) -->
+          <div class="sidebar-card tools-promo-card">
+            <span class="pill-amber">FERRAMENTAS SST</span>
+            <h3>Calculadoras Técnicas Gratuitas</h3>
+            <p>Calcule Zona Livre de Queda (NR-35) e Matriz de Risco 5×5 (PGR / NR-01) direto do celular.</p>
+            <a href="ferramentas.html" class="btn btn-primary btn-full btn-sm">Abrir Calculadoras ↗</a>
+          </div>
+
+          <!-- Newsletter / Atualizações e DDS por E-mail -->
           <div id="newsletter-section" class="sidebar-card newsletter-card">
-            <span class="pill-amber">ATUALIZAÇÕES DO PORTAL</span>
-            <h3>Receba Novos Artigos no Seu E-mail</h3>
-            <p>Avise-me quando novos textos técnicos e infográficos forem publicados.</p>
+            <span class="pill-amber">ATUALIZAÇÕES POR E-MAIL</span>
+            <h3>Receba Novos Conteúdos e Atualizações SST</h3>
+            <p>Cadastre seu e-mail para receber novos artigos, notícias de NRs e materiais práticos de prevenção.</p>
             <form id="sidebar-newsletter-form" class="newsletter-form">
               <input type="text" name="name" placeholder="Seu nome" required />
               <input type="email" name="email" placeholder="Seu e-mail" required />
-              <button type="submit" class="btn btn-primary btn-full">Cadastrar E-mail</button>
+              <button type="submit" class="btn btn-primary btn-full">Receber Novidades</button>
             </form>
-            <small class="form-note">Sem spam. Envio apenas de conteúdos técnicos publicados no portal.</small>
+            <small class="form-note">Sem spam. Apenas conteúdo útil de Segurança do Trabalho.</small>
           </div>
 
-          <!-- ESPAÇO PRÉ-DEFINIDO GOOGLE ADS (SIDEBAR — 300x250 DISPLAY) -->
-          <aside class="ad-slot ad-google-clean ad-rectangle" data-ad-slot="sidebar-display" aria-label="Publicidade lateral Google Ads">
-            <div class="ad-badge">GOOGLE ADS • 300x250 DISPLAY</div>
-            <!-- Cole aqui o bloco <ins class="adsbygoogle"> do Google AdSense -->
-            <div class="ad-placeholder-rect">Espaço reservado para Google Ads relacionado a Segurança do Trabalho, Engenharia e Indústria.</div>
+          <!-- Espaço Google Ads Opcional (oculto por padrão para evitar publicidade excessiva) -->
+          <aside id="sidebar-ad-slot" class="ad-slot ad-google-clean ad-rectangle" data-ad-slot="sidebar-display" hidden aria-label="Publicidade lateral Google Ads">
+            <div class="ad-badge">GOOGLE ADS • DISPLAY SST</div>
+            <div class="ad-placeholder-rect">Espaço reservado para Google Ads temático de Segurança do Trabalho.</div>
           </aside>
 
           <div class="sidebar-card trending-card">
@@ -178,29 +219,45 @@
       </div>
     </section>
 
-    <!-- Infográficos, Banco de Imagens & Instagram -->
-    <section id="infograficos" class="infographics-section">
+    <!-- =========================================================
+         TREINAMENTOS ONLINE & CONSULTORIA EM SST (SONHO DO CLIENTE)
+         ========================================================= -->
+    <section id="consultoria" class="services-section">
       <div class="container">
         <div class="section-header-bar">
           <div>
-            <span class="eyebrow">INFOGRAFICOS, CARTAZES &amp; BANCO DE IMAGENS</span>
-            <h2>Materiais Visuais &amp; Galeria</h2>
+            <span class="eyebrow">SOLUÇÕES PROFISSIONAIS</span>
+            <h2>Treinamentos Online &amp; Consultoria em Segurança do Trabalho</h2>
           </div>
+          <p class="section-sub">Apoio técnico para empresas, gestores e profissionais que buscam prevenção real.</p>
         </div>
 
-        <div id="instagram-status-bar" class="instagram-status-bar" hidden></div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-tag">CONSULTORIA TÉCNICA</span>
+            <h3>Assessoria Offshore &amp; Onshore</h3>
+            <p>Apoio na revisão de procedimentos de trabalho, Permissões de Trabalho (PT), análises de risco (APR) e adequação às Normas Regulamentadoras.</p>
+            <a href="#contato" class="btn btn-outline-dark btn-sm">Solicitar Conversa</a>
+          </article>
 
-        <div class="category-tabs" style="margin-bottom:20px">
-          <button type="button" class="img-tab active" data-img-filter="all">Todas as Imagens</button>
-          <button type="button" class="img-tab" data-img-filter="portal">Banco do Portal</button>
-          <button type="button" class="img-tab" data-img-filter="instagram">Vindas do Instagram</button>
+          <article class="service-card service-card-highlight">
+            <span class="service-tag">EM ESTRUTURAÇÃO</span>
+            <h3>Treinamentos Online de NRs</h3>
+            <p>Capacitações práticas e didáticas focadas na realidade do campo (NR-35, NR-33, NR-37, LOTO e cultura preventiva) para profissionais e equipes.</p>
+            <a href="#contato" class="btn btn-primary btn-sm">Entrar na Lista de Interesse</a>
+          </article>
+
+          <article class="service-card">
+            <span class="service-tag">CULTURA PREVENTIVA</span>
+            <h3>Palestras, SIPAT &amp; Mentorias</h3>
+            <p>Encontros objetivos para engajar lideranças e operadores na redução real de desvios e fortalecimento do comportamento seguro.</p>
+            <a href="#contato" class="btn btn-outline-dark btn-sm">Consultar Agenda</a>
+          </article>
         </div>
-
-        <div id="image-bank-grid" class="image-bank-grid"></div>
       </div>
     </section>
 
-    <!-- Quem Assina Este Portal (Dinâmico e Editável) -->
+    <!-- Quem Assina Este Portal (Indicadores Reais & Perfil Editável) -->
     <section id="sobre" class="about-author-section">
       <div class="container about-grid">
         <div class="about-photo-col">
@@ -224,13 +281,50 @@
       </div>
     </section>
 
-    <!-- Monetização e Parcerias Comerciais — Em Desenvolvimento -->
-    <section id="anuncie" class="monetize-section">
+    <!-- =========================================================
+         CONTATO, DÚVIDAS & SUGESTÕES DE TEMA (INDISPENSÁVEL V1)
+         ========================================================= -->
+    <section id="contato" class="contact-section">
       <div class="container">
-        <div class="dev-banner-card">
-          <div class="diagonal-ribbon" aria-label="Em desenvolvimento">EM DESENVOLVIMENTO</div>
-          <span class="eyebrow">EM BREVE</span>
-          <h2>Monetização e Parcerias Comerciais</h2>
+        <div class="contact-box">
+          <div class="contact-info">
+            <span class="eyebrow">FALE COM CLEILSON • PARTICIPE</span>
+            <h2>Envie Sua Dúvida, Sugestão de Tema ou Solicite Consultoria</h2>
+            <p>
+              Tem alguma dúvida técnica sobre NRs, quer sugerir o próximo tema de artigo/vídeo ou precisa de apoio em treinamentos e consultoria? Mande sua mensagem diretamente por aqui.
+            </p>
+            <div class="contact-highlights">
+              <div class="contact-pill">💬 Sugestões de temas viram novos conteúdos no portal</div>
+              <div class="contact-pill">🛡️ Atendimento para empresas, profissionais e estudantes</div>
+            </div>
+          </div>
+
+          <form id="contact-suggestion-form" class="contact-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="ct-name">Seu Nome</label>
+                <input type="text" id="ct-name" name="name" placeholder="Seu nome completo" required />
+              </div>
+              <div class="form-group">
+                <label for="ct-email">Seu E-mail ou WhatsApp</label>
+                <input type="text" id="ct-email" name="contact" placeholder="email@exemplo.com ou (21) 9..." required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ct-subject">Assunto</label>
+              <select id="ct-subject" name="subject" required>
+                <option value="Dúvida Técnica SST">Tenho uma dúvida técnica de SST</option>
+                <option value="Sugestão de Tema">Quero sugerir um tema de artigo ou vídeo</option>
+                <option value="Consultoria / Treinamento">Orçamento de Consultoria ou Treinamento Online</option>
+                <option value="Outro Contato">Outro assunto / Parceria</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ct-message">Mensagem</label>
+              <textarea id="ct-message" name="message" rows="4" placeholder="Escreva sua dúvida, sugestão de tema ou necessidade da sua empresa..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Enviar Mensagem</button>
+          </form>
         </div>
       </div>
     </section>
@@ -241,22 +335,21 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <strong id="footer-secret-brand" style="cursor:default; user-select:none;">CLEILSON <span class="brand-accent">TST</span></strong>
-        <p>Portal independente de Segurança do Trabalho (Offshore &amp; Onshore). Conteúdo técnico real, objetivo e verificado.</p>
+        <p>Portal independente de Segurança do Trabalho (Offshore &amp; Onshore). Aprendizagem prática, calculadoras técnicas, treinamentos e consultoria.</p>
       </div>
       <div>
-        <h4>Navegação</h4>
+        <h4>Explorar</h4>
         <ul>
-          <li><a href="#feed" data-nav-cat="offshore">Offshore (NR-37)</a></li>
-          <li><a href="#feed" data-nav-cat="onshore">Onshore &amp; Indústria</a></li>
-          <li><a href="#feed" data-nav-cat="nrs">NRs &amp; Legislação</a></li>
-          <li><a href="#infograficos">Banco de Imagens</a></li>
+          <li><a href="#feed">Conteúdos &amp; Artigos</a></li>
+          <li><a href="ferramentas.html">Calculadoras SST (NR-35 / NR-01)</a></li>
+          <li><a href="#consultoria">Treinamentos &amp; Consultoria</a></li>
+          <li><a href="#contato">Enviar Dúvida ou Sugestão</a></li>
         </ul>
       </div>
       <div>
-        <h4>Portal</h4>
+        <h4>Institucional</h4>
         <ul>
           <li><a href="#sobre">Sobre Cleilson</a></li>
-          <li><a href="#anuncie">Monetização e Parcerias</a></li>
           <li><button type="button" id="open-privacy-btn" class="footer-link-btn">Política de Privacidade</button></li>
         </ul>
       </div>
@@ -297,8 +390,9 @@
     </div>
   </div>
 
-  <!-- Input oculto para troca rápida de capa de qualquer publicação -->
+  <!-- Inputs ocultos para troca rápida de capa e inserção de imagem/gráfico no meio do texto -->
   <input type="file" id="quick-cover-file" accept="image/*" hidden />
+  <input type="file" id="inline-image-file" accept="image/*" hidden />
 
   <!-- =========================================================
        MODAL: ÁREA DO EDITOR INTUITIVA (SOMENTE PROPRIETÁRIO)
@@ -308,25 +402,25 @@
       <div class="modal-header">
         <div>
           <span class="eyebrow">PAINEL PRIVADO DO PROPRIETÁRIO</span>
-          <h3 id="editor-modal-title">Área do Editor — Publicações, Imagens &amp; Perfil</h3>
+          <h3 id="editor-modal-title">Área do Editor — Publicações, Vídeos &amp; Perfil</h3>
         </div>
         <button type="button" class="modal-close" data-close-modal="editor-modal" aria-label="Fechar">✕</button>
       </div>
 
       <div class="studio-tabs" role="tablist">
-        <button type="button" class="studio-tab active" data-studio-tab="write">✍️ Artigos &amp; Capas</button>
-        <button type="button" class="studio-tab" data-studio-tab="images">🖼️ Banco de Imagens</button>
-        <button type="button" class="studio-tab" data-studio-tab="profile">👤 Perfil do Cleilson &amp; Config.</button>
-        <button type="button" class="studio-tab" data-studio-tab="integrations">📲 Instagram &amp; Google</button>
+        <button type="button" class="studio-tab active" data-studio-tab="write">✍️ Publicar &amp; Agendar</button>
+        <button type="button" class="studio-tab" data-studio-tab="profile">👤 Perfil &amp; Segurança</button>
+        <button type="button" class="studio-tab" data-studio-tab="integrations">⚙️ Configurações &amp; Cloudflare</button>
+        <button type="button" class="studio-tab" data-studio-tab="guide">❓ Guia Rápido</button>
       </div>
 
-      <!-- ABA 1: ESCREVER, EDITAR E TROCAR CAPAS -->
+      <!-- ABA 1: ESCREVER, INSERIR IMAGENS NO MEIO DO TEXTO, VÍDEO E AGENDAR -->
       <div id="studio-panel-write" class="studio-panel">
         <form id="editor-form" class="editor-form">
           <input type="hidden" id="ed-id" name="id" value="" />
 
           <div class="easy-step-box">
-            <label class="easy-step-title">1. Foto de Capa da Publicação (escolha ou envie do seu aparelho)</label>
+            <label class="easy-step-title">1. Foto de Capa da Publicação</label>
             <div class="cover-picker-row">
               <div id="cover-thumbnails" class="cover-thumbnails"></div>
               <label class="upload-tile" for="ed-cover-upload">
@@ -343,7 +437,7 @@
           </div>
 
           <div class="easy-step-box">
-            <label class="easy-step-title">2. Título e Área</label>
+            <label class="easy-step-title">2. Título, Tipo, Área e Agendamento</label>
             <div class="form-row-2">
               <div class="form-group">
                 <label for="ed-title">Título da Publicação</label>
@@ -353,14 +447,35 @@
                 <label for="ed-category">Área Principal (ou adicione uma nova)</label>
                 <div class="category-select-row">
                   <select id="ed-category" name="category" required></select>
-                  <button type="button" id="toggle-new-cat-btn" class="btn btn-outline-dark btn-sm" title="Adicionar nova área temática">+ Nova Área</button>
+                  <button type="button" id="toggle-new-cat-btn" class="btn btn-outline-dark btn-sm">+ Nova Área</button>
                 </div>
                 <div id="new-category-row" class="new-category-row" hidden>
-                  <input type="text" id="new-category-input" placeholder="Ex: Higiene Ocupacional, NR-10, Prevenção de Incêndio..." />
+                  <input type="text" id="new-category-input" placeholder="Ex: Higiene Ocupacional, NR-10, Prevenção..." />
                   <button type="button" id="save-new-cat-btn" class="btn btn-primary btn-sm">Adicionar</button>
                 </div>
               </div>
             </div>
+
+            <div class="form-row-2" style="margin-top:10px">
+              <div class="form-group">
+                <label for="ed-post-format">Formato da Publicação</label>
+                <select id="ed-post-format" name="postFormat">
+                  <option value="Artigo Técnico">📄 Artigo Técnico</option>
+                  <option value="Notícia & Atualização">📰 Notícia &amp; Atualização</option>
+                  <option value="Aula em Vídeo">🎬 Aula / Vídeo Educativo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ed-schedule">Agendar Publicação (opcional — deixe vazio p/ publicar já)</label>
+                <input type="datetime-local" id="ed-schedule" name="scheduledFor" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:10px">
+              <label for="ed-video-url">Link de Vídeo YouTube ou Vimeo (opcional — aparece no topo da aula/artigo)</label>
+              <input type="url" id="ed-video-url" name="videoUrl" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+
             <div class="form-group" style="margin-top:10px">
               <label for="ed-subtitle">Chamada curta (1 frase)</label>
               <input type="text" id="ed-subtitle" name="subtitle" placeholder="Ex: O que conferir antes de liberar a equipe para o serviço..." required />
@@ -381,37 +496,38 @@
 
           <div class="easy-step-box" id="rich-editor-wrapper">
             <div class="rich-editor-head">
-              <label class="easy-step-title" style="margin:0">4. Texto Completo (selecione o texto e use os botões como no Word — ou cole de qualquer documento)</label>
-              <button type="button" id="toggle-expand-editor" class="tool-chip" title="Expandir área de escrita">⤢ Ampliar Tela</button>
+              <label class="easy-step-title" style="margin:0">4. Texto Completo (selecione e formate como no Word — insira imagens e gráficos onde o cursor estiver)</label>
+              <button type="button" id="toggle-expand-editor" class="tool-chip">⤢ Ampliar Tela</button>
             </div>
-            <div class="word-toolbar" role="toolbar" aria-label="Formatação de texto estilo Word">
-              <button type="button" class="word-btn" data-cmd="bold" title="Negrito (Ctrl+B)"><strong>B</strong></button>
-              <button type="button" class="word-btn" data-cmd="italic" title="Itálico (Ctrl+I)"><em>I</em></button>
-              <button type="button" class="word-btn" data-cmd="underline" title="Sublinhado (Ctrl+U)"><u>U</u></button>
+            <div class="word-toolbar" role="toolbar" aria-label="Formatação estilo Word">
+              <button type="button" class="word-btn" data-cmd="bold" title="Negrito"><strong>B</strong></button>
+              <button type="button" class="word-btn" data-cmd="italic" title="Itálico"><em>I</em></button>
+              <button type="button" class="word-btn" data-cmd="underline" title="Sublinhado"><u>U</u></button>
               <span class="word-sep"></span>
-              <button type="button" class="word-btn" data-format-block="H2" title="Transformar em Subtítulo">Subtítulo</button>
+              <button type="button" class="word-btn" data-format-block="H2" title="Subtítulo">Subtítulo</button>
               <button type="button" class="word-btn" data-format-block="P" title="Texto normal">Normal</button>
               <span class="word-sep"></span>
-              <button type="button" class="word-btn" data-cmd="insertUnorderedList" title="Lista com marcadores">• Lista</button>
+              <button type="button" class="word-btn" data-cmd="insertUnorderedList" title="Lista">• Lista</button>
               <button type="button" class="word-btn" data-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
-              <button type="button" class="word-btn" data-insert-callout="1" title="Transformar em caixa de destaque">❝ Destaque</button>
+              <button type="button" class="word-btn" data-insert-callout="1" title="Caixa de destaque">❝ Destaque</button>
+              <button type="button" class="word-btn word-btn-accent" id="insert-inline-image-btn" title="Inserir imagem ou gráfico no meio do texto">🖼️ + Imagem / Gráfico</button>
               <span class="word-sep"></span>
               <button type="button" class="word-btn" data-cmd="removeFormat" title="Limpar formatação">Limpar</button>
               <button type="button" class="word-btn" data-cmd="undo" title="Desfazer">↶</button>
               <button type="button" class="word-btn" data-cmd="redo" title="Refazer">↷</button>
             </div>
-            <div id="ed-rich-body" class="rich-editor-surface" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Escreva aqui ou cole seu texto pronto do Word, Google Docs ou WhatsApp. Selecione qualquer trecho e clique em B para deixar em negrito..."></div>
+            <div id="ed-rich-body" class="rich-editor-surface" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Escreva aqui ou cole seu texto do Word/Google Docs/WhatsApp. Clique em '🖼️ + Imagem / Gráfico' para colocar um gráfico ou foto entre os parágrafos..."></div>
           </div>
 
           <div class="editor-actions">
             <button type="button" id="ed-cancel-edit" class="btn btn-outline-dark" hidden>Cancelar Edição</button>
-            <button type="submit" id="ed-submit-btn" class="btn btn-primary">✓ Publicar no Site Agora</button>
+            <button type="submit" id="ed-submit-btn" class="btn btn-primary">✓ Publicar / Salvar Agora</button>
           </div>
         </form>
 
         <div class="manage-posts-box">
           <div class="manage-posts-header">
-            <h4>Publicações Anteriores (<span id="manage-posts-count">0</span>)</h4>
+            <h4>Publicações Anteriores &amp; Agendadas (<span id="manage-posts-count">0</span>)</h4>
             <div class="manage-search-box">
               <input type="search" id="manage-posts-search" placeholder="🔍 Pesquisar por título, data ou área..." aria-label="Pesquisar publicações anteriores" />
             </div>
@@ -420,51 +536,11 @@
         </div>
       </div>
 
-      <!-- ABA 2: BANCO DE IMAGENS -->
-      <div id="studio-panel-images" class="studio-panel" hidden>
-        <form id="image-bank-form" class="editor-form">
-          <div class="easy-step-box">
-            <label class="easy-step-title">Adicionar Nova Imagem ou Cartaz ao Banco de Imagens</label>
-            <label class="dropzone-box" for="bank-file-input" id="bank-dropzone">
-              <span style="font-size:1.5rem">🖼️</span>
-              <strong>Clique aqui ou arraste uma imagem do computador/celular</strong>
-              <small>A imagem fica salva no Banco de Imagens e disponível para capas e compartilhamento.</small>
-              <input type="file" id="bank-file-input" accept="image/*" hidden />
-            </label>
-            <div id="bank-file-preview" class="bank-file-preview" hidden>
-              <img id="bank-preview-img" src="" alt="Prévia da imagem" />
-            </div>
-            <div class="form-row-2" style="margin-top:12px">
-              <div class="form-group">
-                <label for="bank-title">Título da Imagem</label>
-                <input type="text" id="bank-title" name="title" placeholder="Ex: Cartaz de Uso de EPI no Convés" required />
-              </div>
-              <div class="form-group">
-                <label for="bank-hashtag">Hashtag</label>
-                <input type="text" id="bank-hashtag" name="hashtag" value="#SegurancaDoTrabalho" />
-              </div>
-            </div>
-            <div class="form-group" style="margin-top:10px">
-              <label for="bank-caption">Legenda</label>
-              <input type="text" id="bank-caption" name="caption" placeholder="Breve descrição..." required />
-            </div>
-            <div class="editor-actions" style="margin-top:12px">
-              <button type="submit" class="btn btn-primary">+ Salvar no Banco de Imagens</button>
-            </div>
-          </div>
-        </form>
-
-        <div class="manage-posts-box">
-          <h4>Imagens Salvas</h4>
-          <div id="manage-images-list" class="manage-posts-list"></div>
-        </div>
-      </div>
-
-      <!-- ABA 3: PERFIL DO CLEILSON & SEGURANÇA DO PROPRIETÁRIO -->
+      <!-- ABA 2: PERFIL DO CLEILSON & SEGURANÇA DO PROPRIETÁRIO -->
       <div id="studio-panel-profile" class="studio-panel" hidden>
         <form id="profile-config-form" class="editor-form">
           <div class="easy-step-box">
-            <label class="easy-step-title">👤 Dados, Foto e Histórico do Cleilson ("Sobre o Cleilson")</label>
+            <label class="easy-step-title">👤 Dados, Foto e Histórico ("Sobre o Cleilson")</label>
             <div class="profile-avatar-editor">
               <img id="prof-avatar-preview" src="assets/images/author-cleilson.jpg" alt="Foto de perfil" />
               <div>
@@ -488,7 +564,7 @@
               </div>
             </div>
             <div class="form-group" style="margin-top:10px">
-              <label for="prof-headline">Título da Seção "Sobre o Cleilson"</label>
+              <label for="prof-headline">Título da Seção "Sobre"</label>
               <input type="text" id="prof-headline" name="aboutHeadline" required />
             </div>
             <div class="form-group" style="margin-top:10px">
@@ -496,73 +572,46 @@
               <textarea id="prof-bio" name="bio" rows="3" required></textarea>
             </div>
             <div class="form-group" style="margin-top:10px">
-              <label for="prof-history">Histórico Profissional / Experiência em Campo</label>
+              <label for="prof-history">Histórico Profissional / Experiência</label>
               <textarea id="prof-history" name="history" rows="3"></textarea>
             </div>
             <div class="form-group" style="margin-top:10px">
-              <label for="prof-short-bio">Resumo Curto (cartão da barra lateral)</label>
+              <label for="prof-short-bio">Resumo Curto (cartão lateral)</label>
               <input type="text" id="prof-short-bio" name="shortBio" required />
             </div>
             <div class="editor-actions" style="margin-top:12px">
-              <button type="submit" class="btn btn-primary btn-sm">✓ Salvar Perfil do Cleilson</button>
+              <button type="submit" class="btn btn-primary btn-sm">✓ Salvar Perfil</button>
             </div>
           </div>
         </form>
 
         <form id="owner-security-form" class="editor-form" style="margin-top:14px">
           <div class="easy-step-box">
-            <label class="easy-step-title">🔐 E-mail Autorizado e Chave de Acesso do Proprietário</label>
-            <p class="studio-hint" style="margin-top:4px">
-              Somente este e-mail consegue desbloquear a Área do Editor (dando 5 cliques no logo <strong>CLEILSON TST</strong> ou usando <code>Ctrl + Shift + E</code>).
-            </p>
+            <label class="easy-step-title">🔐 E-mail Autorizado e Chave de Acesso</label>
             <div class="form-row-2">
               <div class="form-group">
                 <label for="sec-email">E-mail Exclusivo do Proprietário</label>
                 <input type="email" id="sec-email" name="ownerEmail" required />
               </div>
               <div class="form-group">
-                <label for="sec-pass">Nova Chave de Acesso (deixe vazio p/ manter a atual)</label>
+                <label for="sec-pass">Nova Chave de Acesso (vazio = manter atual)</label>
                 <input type="password" id="sec-pass" name="newPasscode" placeholder="Nova senha..." />
               </div>
             </div>
             <div class="editor-actions" style="margin-top:12px">
-              <button type="submit" class="btn btn-dark btn-sm">Atualizar E-mail / Senha</button>
+              <button type="submit" class="btn btn-dark btn-sm">Atualizar Acesso</button>
             </div>
           </div>
         </form>
       </div>
 
-      <!-- ABA 4: INSTAGRAM, GOOGLE ANALYTICS & GOOGLE ADSENSE -->
+      <!-- ABA 3: CONFIGURAÇÕES INTERNAS & PREPARAÇÃO CLOUDFLARE (INVISÍVEL AO PÚBLICO) -->
       <div id="studio-panel-integrations" class="studio-panel" hidden>
-        <form id="instagram-config-form" class="editor-form">
+        <form id="analytics-config-form" class="editor-form">
           <div class="easy-step-box">
-            <label class="easy-step-title">📲 Integração com Instagram (@ e #hashtag)</label>
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="ig-handle">@ Conta do Instagram</label>
-                <input type="text" id="ig-handle" name="handle" placeholder="@cleilsontst" />
-              </div>
-              <div class="form-group">
-                <label for="ig-hashtag"># Hashtag de Filtro</label>
-                <input type="text" id="ig-hashtag" name="hashtag" placeholder="#cleilsontst" />
-              </div>
-            </div>
-            <div class="form-group" style="margin-top:10px">
-              <label for="ig-feed-url">Link do Feed JSON do Instagram (opcional — Behold.so / Graph API)</label>
-              <input type="url" id="ig-feed-url" name="feedUrl" placeholder="https://feeds.behold.so/SEU-ID" />
-            </div>
-            <div class="editor-actions" style="margin-top:12px">
-              <button type="button" id="sync-instagram-btn" class="btn btn-outline-dark btn-sm">Sincronizar Instagram Agora</button>
-              <button type="submit" class="btn btn-primary btn-sm">Salvar Instagram</button>
-            </div>
-          </div>
-        </form>
-
-        <form id="analytics-config-form" class="editor-form" style="margin-top:14px">
-          <div class="easy-step-box">
-            <label class="easy-step-title">📊 Google Analytics &amp; Google Ads (AdSense)</label>
+            <label class="easy-step-title">📊 Indicadores Reais &amp; Google Ads (Opcional)</label>
             <p class="studio-hint" style="margin-top:4px">
-              Leitores Mensais só aparecem no site ao atingir <strong>500+ leitores reais</strong>.
+              Leitores Mensais só aparecem no site ao atingir <strong>500+ leitores reais</strong>. Os espaços de Google Ads ficam <strong>desligados por padrão</strong> para não poluir o visual.
             </p>
             <div class="form-row-2">
               <div class="form-group">
@@ -574,37 +623,43 @@
                 <input type="number" id="real-readers" name="monthlyReaders" min="0" placeholder="0" />
               </div>
             </div>
-            <div class="form-group" style="margin-top:10px">
-              <label for="ads-pub-id">ID do Publicador Google AdSense (opcional)</label>
-              <input type="text" id="ads-pub-id" name="publisherId" placeholder="ca-pub-0000000000000000" />
+            <div class="form-row-2" style="margin-top:10px">
+              <div class="form-group">
+                <label for="ads-pub-id">ID Google AdSense (opcional)</label>
+                <input type="text" id="ads-pub-id" name="publisherId" placeholder="ca-pub-0000000000000000" />
+              </div>
+              <div class="form-group" style="justify-content:center">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="ads-enabled" name="adsEnabled" />
+                  <span>Exibir espaços de Google Ads no site</span>
+                </label>
+              </div>
             </div>
             <div class="editor-actions" style="margin-top:12px">
-              <button type="submit" class="btn btn-primary btn-sm">Salvar Google &amp; Ads</button>
+              <button type="submit" class="btn btn-primary btn-sm">Salvar Configurações</button>
             </div>
           </div>
         </form>
-      </div>
-    </div>
-  </div>
 
-  <!-- MODAL: LIGHTBOX DE IMAGEM -->
-  <div id="image-lightbox-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-header">
-        <div>
-          <span id="lightbox-tag" class="badge-cat"></span>
-          <h3 id="lightbox-title" style="margin-top:6px"></h3>
+        <div class="easy-step-box" style="margin-top:14px">
+          <label class="easy-step-title">☁️ Infraestrutura Cloudflare (Pronto para Produção)</label>
+          <p class="studio-hint" style="margin:4px 0 0">
+            Este projeto já está preparado com <code>wrangler.jsonc</code> e adaptador de armazenamento para migrar do ambiente de testes (GitHub Pages) para <strong>Cloudflare Pages + Cloudflare R2 (imagens próprias sem terceiros) + Cloudflare D1 (banco de artigos gratuito) + Cloudflare Access (login por e-mail)</strong> — mantendo segurança total e menor custo possível.
+          </p>
         </div>
-        <button type="button" class="modal-close" data-close-modal="image-lightbox-modal" aria-label="Fechar">✕</button>
       </div>
-      <div class="lightbox-body">
-        <img id="lightbox-img" src="" alt="" class="lightbox-image" />
-        <p id="lightbox-caption" class="lightbox-caption"></p>
-      </div>
-      <div class="editor-actions" style="margin-top:16px">
-        <button type="button" id="lb-share-wa" class="share-btn share-wa">Compartilhar no WhatsApp</button>
-        <button type="button" id="lb-copy-ig" class="btn btn-outline-dark btn-sm">Copiar Legenda + # p/ Instagram</button>
-        <a id="lb-download" href="#" download class="btn btn-primary btn-sm">Baixar Imagem</a>
+
+      <!-- ABA 4: GUIA RÁPIDO PARA O PROPRIETÁRIO -->
+      <div id="studio-panel-guide" class="studio-panel" hidden>
+        <div class="easy-step-box">
+          <label class="easy-step-title">❓ Como Utilizar o Seu Portal em 4 Passos Simples</label>
+          <ol class="guide-steps-list">
+            <li><strong>Como entrar no painel privado:</strong> clique 5 vezes rápidas no logo <strong>CLEILSON TST</strong> (ou aperte <code>Ctrl + Shift + E</code>) e entre com seu e-mail autorizado. Visitantes nunca veem este painel.</li>
+            <li><strong>Como publicar ou agendar um conteúdo:</strong> na aba <em>Publicar &amp; Agendar</em>, escolha a capa, digite o título, selecione ou crie uma <em>+ Nova Área</em>, cole ou escreva seu texto e use os botões como no Word (<strong>B</strong> para negrito, <strong>🖼️ + Imagem / Gráfico</strong> para colocar gráficos no meio do texto). Se quiser lançar em outro dia, basta preencher a data de agendamento.</li>
+            <li><strong>Como atrair visitantes pelo Google (SEO):</strong> além dos artigos, o site tem a página própria de <strong>Calculadoras SST</strong> (<code>ferramentas.html</code>). Quem pesquisar no Google por calculadora de NR-35 ou Matriz de Risco encontra seu portal e conhece sua consultoria.</li>
+            <li><strong>Como gerar clientes de Consultoria e Treinamentos:</strong> os visitantes podem enviar dúvidas, sugerir temas e pedir orçamento direto na seção <em>Contato</em> do site.</li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
@@ -613,14 +668,13 @@
   <div id="privacy-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3 id="privacy-modal-title">Política de Privacidade &amp; Cookies</h3>
+        <h3 id="privacy-modal-title">Política de Privacidade</h3>
         <button type="button" class="modal-close" data-close-modal="privacy-modal" aria-label="Fechar">✕</button>
       </div>
       <div class="modal-body-text">
         <p>O portal <strong>Cleilson TST</strong> respeita a sua privacidade em conformidade com a LGPD (Lei nº 13.709/2018).</p>
-        <p><strong>Publicidade (Google Ads / AdSense):</strong> Este site reserva espaços para anúncios contextuais do Google Ads relacionados a Segurança do Trabalho, Engenharia e Indústria, que podem utilizar cookies conforme as políticas do Google.</p>
-        <p><strong>Cadastro de E-mail:</strong> Os e-mails cadastrados para aviso de novas publicações nunca são compartilhados ou vendidos a terceiros.</p>
-        <p><strong>Responsabilidade Técnica:</strong> Os artigos e materiais visuais têm caráter informativo e educacional. Consulte sempre as Normas Regulamentadoras vigentes e o SESMT da sua unidade antes de executar atividades críticas.</p>
+        <p><strong>Contato e Atualizações:</strong> Os dados informados em formulários de dúvidas, sugestões ou cadastro de novidades nunca são vendidos ou compartilhados com terceiros.</p>
+        <p><strong>Responsabilidade Técnica:</strong> Os artigos, vídeos e calculadoras têm caráter educacional e de apoio técnico. Consulte sempre as Normas Regulamentadoras vigentes e o SESMT da sua unidade antes de executar atividades críticas.</p>
       </div>
     </div>
   </div>
