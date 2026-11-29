@@ -273,14 +273,24 @@ function renderAdSlotsVisibility() {
 function renderCategories() {
   state.categories = loadCategories();
 
+  // Na Home, mostra APENAS os tópicos principais que possuem pelo menos 1 publicação ativa (zero botão vazio!)
+  const activeCatIds = new Set(state.publicPosts.map((p) => p.category));
+  const populatedCategories = state.categories.filter((c) => activeCatIds.has(c.id));
+
+  // Se o filtro atual não tiver mais posts, volta para 'all'
+  if (state.category !== "all" && !activeCatIds.has(state.category)) {
+    state.category = "all";
+  }
+
   const tabsHtml = [
     `<button type="button" class="cat-tab ${state.category === "all" ? "active" : ""}" data-category="all">Todas as Áreas</button>`,
-    ...state.categories.map(
+    ...populatedCategories.map(
       (c) => `<button type="button" class="cat-tab ${state.category === c.id ? "active" : ""}" data-category="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
     )
   ].join("");
   if (els.homeCategoryTabs) els.homeCategoryTabs.innerHTML = tabsHtml;
 
+  // No Editor, lista todas as áreas cadastradas para o Cleilson escolher ao criar novos textos
   const currentVal = els.edCategory.value;
   els.edCategory.innerHTML = state.categories
     .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`)
@@ -985,8 +995,15 @@ function bindEvents() {
 
   document.getElementById("contact-suggestion-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    const fd = new FormData(e.target);
+    const name = String(fd.get("name") || "").trim();
+    const contact = String(fd.get("contact") || "").trim();
+    const subject = String(fd.get("subject") || "").trim();
+    const message = String(fd.get("message") || "").trim();
+    const waText = `Olá Cleilson! Meu nome é ${name} (${contact}).\nAssunto: ${subject}\n\n${message}`;
+    window.open(`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`, "_blank", "noopener");
     e.target.reset();
-    showToast("✓ Mensagem enviada! Obrigado pela participação — Cleilson retornará em breve.");
+    showToast("✓ Abrindo WhatsApp (22) 99821-6220 com sua mensagem pronta!");
   });
 
   window.addEventListener("scroll", () => {

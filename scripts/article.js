@@ -151,6 +151,37 @@ function renderStandaloneArticle() {
     document.getElementById("art-body").innerHTML = bodyChunks.join("");
   }
 
+  // Link contextual para a Calculadora SST quando o artigo aborda queda livre / NR-35 ou risco / PGR
+  const lowerText = `${post.title} ${post.subtitle} ${post.categoryLabel}`.toLowerCase();
+  let toolBanner = post.relatedTool || null;
+  if (!toolBanner && (lowerText.includes("nr-35") || lowerText.includes("altura") || lowerText.includes("queda"))) {
+    toolBanner = {
+      title: "Quer testar o cálculo de queda livre na prática?",
+      description: "Utilize nossa Calculadora de Zona Livre de Queda (ZLQ — NR-35) para validar a altura disponível agora mesmo.",
+      url: "ferramentas.html#calc-zlq",
+      cta: "Abrir Calculadora NR-35 ↗"
+    };
+  } else if (!toolBanner) {
+    toolBanner = {
+      title: "Valide os riscos na prática com nossas Ferramentas SST",
+      description: "Use gratuitamente a Calculadora de Zona Livre de Queda (NR-35) e a Matriz de Risco 5×5 (NR-01 / PGR).",
+      url: "ferramentas.html",
+      cta: "Acessar Calculadoras SST ↗"
+    };
+  }
+
+  const toolEl = document.createElement("aside");
+  toolEl.className = "article-tool-callout";
+  toolEl.innerHTML = `
+    <div>
+      <span class="eyebrow">FERRAMENTA PRÁTICA RELACIONADA</span>
+      <h3>${escapeHtml(toolBanner.title)}</h3>
+      <p>${escapeHtml(toolBanner.description)}</p>
+    </div>
+    <a href="${escapeHtml(toolBanner.url)}" class="btn btn-primary btn-sm">${escapeHtml(toolBanner.cta)}</a>
+  `;
+  document.getElementById("art-body").insertAdjacentElement("afterend", toolEl);
+
   // Relacionados (abrem na própria página independente)
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
   document.getElementById("related-grid").innerHTML = related

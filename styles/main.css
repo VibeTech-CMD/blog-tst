@@ -3603,3 +3603,243 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   SUBPÁGINAS (INICIANTES, PROFISSIONAIS, EMPRESAS, CLUBE) + RESPONSIVIDADE
+   ========================================================================== */
+.subpage-main {
+  padding: 40px 0 72px;
+}
+
+.subpage-hero {
+  max-width: 800px;
+  margin-bottom: 34px;
+}
+
+.subpage-hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  margin: 4px 0 10px;
+  line-height: 1.2;
+}
+
+.subpage-hero p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.nr-blocks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.nr-block-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nr-block-wide {
+  grid-column: 1 / -1;
+  border-left: 5px solid var(--amber);
+}
+
+.nr-main-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: var(--navy);
+  color: #fbbf24;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.nr-block-card h2 {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  margin: 0;
+}
+
+.nr-block-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.nr-comp-box {
+  background: var(--surface-alt);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+
+.nr-comp-box strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text);
+}
+
+.nr-comp-box span {
+  color: var(--text-secondary);
+}
+
+.nr-block-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* Plano Fidelidade R$ 10/mês */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.pricing-card-featured {
+  border: 2.5px solid var(--amber);
+  box-shadow: var(--shadow-lg);
+}
+
+.pricing-card h3 {
+  font-family: var(--font-heading);
+  margin: 4px 0 8px;
+  font-size: 1.25rem;
+}
+
+.price-value {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin: 6px 0 18px;
+}
+
+.price-value span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pricing-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+/* Card Contextual de Calculadora dentro dos Artigos */
+.article-tool-callout {
+  margin: 28px 0;
+  padding: 20px 22px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--amber);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.article-tool-callout h3 {
+  font-family: var(--font-heading);
+  margin: 2px 0 4px;
+  font-size: 1.08rem;
+}
+
+.article-tool-callout p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Link da Criadora VibeTech/CMD no Rodapé */
+.creator-link {
+  color: var(--amber);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.creator-link:hover {
+  text-decoration: underline;
+}
+
+/* Refinamento Geral de Responsividade (Tablet e Celular) */
+html, body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 960px) {
+  .nr-blocks-grid, .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  .hero-content {
+    padding: 22px 18px;
+  }
+
+  .hero-actions .btn, .about-cta-row .btn, .nr-block-links .btn {
+    width: 100%;
+  }
+
+  .contact-box, .tool-card, .tools-cta-banner, .pricing-card {
+    padding: 20px 16px;
+  }
+
+  .search-box input {
+    width: 120px;
+    font-size: 16px;
+  }
+
+  .search-box input:focus {
+    width: 155px;
+  }
+
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

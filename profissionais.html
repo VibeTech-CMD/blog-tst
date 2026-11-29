@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análises Técnicas Aprofundadas para Profissionais SST | Cleilson TST</title>
+  <meta name="description" content="Conteúdos avançados para Técnicos e Engenheiros de Segurança do Trabalho: análises detalhadas de NRs complexas (NR-37, NR-35, NR-33, NR-01), tomada de decisão e calculadoras." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Cleilson TST">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12.2L11.2 14.4L15.5 9.8" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>CLEILSON <span class="brand-accent">TST</span></strong>
+          <small>Offshore &amp; Onshore</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="iniciantes.html" class="nav-link">Iniciantes</a>
+        <a href="profissionais.html" class="nav-link active">Profissionais</a>
+        <a href="ferramentas.html" class="nav-link">Ferramentas</a>
+        <a href="empresas.html" class="nav-link">Empresas</a>
+        <a href="clube.html" class="nav-link">Plano Fidelidade</a>
+      </nav>
+
+      <div class="header-tools">
+        <a href="ferramentas.html" class="btn btn-primary btn-sm hide-mobile">Calculadoras SST ↗</a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Alternar tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container">
+      <section class="subpage-hero">
+        <span class="eyebrow">ÁREA TÉCNICA • PROFISSIONAIS DE CAMPO (TST &amp; ENGENHARIA)</span>
+        <h1>Análises Aprofundadas de Normas e Decisões Críticas</h1>
+        <p>Interpretação técnica de requisitos complexos, posicionamento profissional diante de desvios críticos (como execução sem PT/APT ou recusa de tarefa) e ferramentas práticas de validação.</p>
+      </section>
+
+      <section class="tools-cta-banner" style="margin-bottom:34px">
+        <div>
+          <span class="eyebrow">APOIO DIRETO EM CAMPO</span>
+          <h2>Precisa validar um cálculo de ZLQ ou classificar risco no PGR?</h2>
+          <p>Acesse nossa página exclusiva de Calculadoras Técnicas de Segurança do Trabalho.</p>
+        </div>
+        <a href="ferramentas.html" class="btn btn-primary">Abrir Página de Ferramentas ↗</a>
+      </section>
+
+      <section>
+        <div class="section-header-bar">
+          <div>
+            <span class="eyebrow">ARTIGOS APROFUNDADOS</span>
+            <h2>Publicações Técnicas Disponíveis</h2>
+          </div>
+        </div>
+        <div id="pro-articles-grid" class="posts-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 Cleilson TST — WhatsApp: <a href="https://wa.me/5522998216220" target="_blank" rel="noopener">(22) 99821-6220</a></span>
+      <span>Desenvolvido por <a href="https://vibetechcmd.com.br" target="_blank" rel="noopener" class="creator-link">VibeTech/CMD</a></span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import "./scripts/page-common.js";
+    import { loadPublicPosts, calculateReadTime } from "./scripts/data.js";
+
+    const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const posts = loadPublicPosts();
+    document.getElementById("pro-articles-grid").innerHTML = posts.map((post) => `
+      <article class="post-card">
+        <a href="artigo.html?post=${encodeURIComponent(post.slug)}" target="_blank" rel="noopener" class="post-card-media">
+          <img src="${esc(post.image)}" alt="${esc(post.title)}" loading="lazy" />
+          <span class="card-type-pill">${esc(post.postFormat || "Análise Técnica")}</span>
+        </a>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat">${esc(post.categoryLabel)}</span>
+            <span>${esc(calculateReadTime(post))}</span>
+          </div>
+          <h3 class="post-card-title"><a href="artigo.html?post=${encodeURIComponent(post.slug)}" target="_blank" rel="noopener">${esc(post.title)}</a></h3>
+          <p class="post-card-excerpt">${esc(post.subtitle)}</p>
+          <div class="post-card-footer">
+            <a href="artigo.html?post=${encodeURIComponent(post.slug)}" target="_blank" rel="noopener" class="card-action-link">Abrir análise completa ↗</a>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>

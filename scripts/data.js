@@ -18,17 +18,21 @@ export const STORAGE_KEYS = {
 };
 
 export const DEFAULT_CATEGORIES = [
-  { id: "prevencao", label: "Prevenção e Práticas" },
-  { id: "riscos", label: "Riscos e Incidentes" },
-  { id: "equipamentos", label: "Equipamentos (EPI/EPC)" },
   { id: "offshore", label: "Offshore (NR-37)" },
-  { id: "onshore", label: "Onshore & Indústria" },
-  { id: "noticias", label: "Notícias & NRs" }
+  { id: "altura", label: "Trabalho em Altura (NR-35)" },
+  { id: "confinado", label: "Espaço Confinado (NR-33)" },
+  { id: "onshore", label: "Onshore & Prevenção" },
+  { id: "eletrica", label: "Eletricidade (NR-10)" },
+  { id: "equipamentos", label: "Equipamentos (EPI/EPC)" }
 ];
 
 export const SITE_CONFIG = {
   brandName: "Cleilson TST",
   tagline: "Segurança do Trabalho • Offshore & Onshore",
+  whatsappNumber: "5522998216220",
+  whatsappDisplay: "(22) 99821-6220",
+  creatorName: "VibeTech/CMD",
+  creatorUrl: "https://vibetechcmd.com.br",
   defaultProfile: {
     name: "Cleilson",
     role: "Técnico em Segurança do Trabalho (TST) • Offshore & Onshore",
@@ -132,7 +136,7 @@ export const DEFAULT_POSTS = [
     slug: "dds-onshore-5-minutos-engajamento-real",
     type: "article",
     category: "onshore",
-    categoryLabel: "Onshore • Cultura & Prevenção",
+    categoryLabel: "Onshore & Prevenção",
     badge: "Prática de Campo",
     title: "Como Conduzir um Alinhamento de Segurança Onshore de 5 Minutos que a Equipe Realmente Escuta",
     subtitle: "Esqueça a leitura robótica de folhas impressas. Veja a estrutura de 3 blocos que transforma o diálogo diário em uma ferramenta real de prevenção industrial.",
@@ -178,9 +182,15 @@ export const DEFAULT_POSTS = [
     id: "post-3",
     slug: "nr-35-trabalho-em-altura-fator-queda-ancoragem",
     type: "article",
-    category: "nrs",
-    categoryLabel: "NRs & Legislação • NR-35",
+    category: "altura",
+    categoryLabel: "Trabalho em Altura (NR-35)",
     badge: "Guia Técnico",
+    relatedTool: {
+      title: "Quer testar o cálculo de queda livre na prática?",
+      description: "Utilize nossa Calculadora de Zona Livre de Queda (ZLQ — NR-35) para validar a altura disponível e o Fator de Queda agora mesmo.",
+      url: "ferramentas.html#calc-zlq",
+      cta: "Abrir Calculadora NR-35 ↗"
+    },
     title: "NR-35 Descomplicada: Fator de Queda, Zona Livre de Queda (ZLQ) e Ancoragem Sem Mistério",
     subtitle: "Entenda o cálculo técnico essencial que evita que um trabalhador colida com o nível inferior mesmo utilizando cinto paraquedista.",
     date: "15 Nov 2026",
@@ -226,8 +236,8 @@ export const DEFAULT_POSTS = [
     id: "post-4",
     slug: "espaco-confinado-nr33-erro-vigia-fatal",
     type: "article",
-    category: "nrs",
-    categoryLabel: "NRs & Legislação • NR-33",
+    category: "confinado",
+    categoryLabel: "Espaço Confinado (NR-33)",
     badge: "Alerta Técnico",
     title: "NR-33 em Tanques e Vasos: O Papel Inegociável do Vigia e os Riscos da Atmosfera IPVS",
     subtitle: "Por que a entrada por impulso para tentar resgatar um colega transforma uma emergência em múltiplas vítimas — e como estruturar a PET corretamente.",
