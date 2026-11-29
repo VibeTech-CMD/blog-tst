@@ -31,7 +31,7 @@ export const SITE_CONFIG = {
   tagline: "Segurança do Trabalho • Offshore & Onshore",
   whatsappNumber: "5522998216220",
   whatsappDisplay: "(22) 99821-6220",
-  creatorName: "VibeTech/CMD",
+  creatorName: "VibeTech|CMD",
   creatorUrl: "https://vibetechcmd.com.br",
   defaultProfile: {
     name: "Cleilson",
